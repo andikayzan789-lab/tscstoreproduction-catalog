@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TSC PRDCTN - Katalog Warna Baju</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body class="bg-neutral-950 text-neutral-100 antialiased selection:bg-red-600 selection:text-white" x-data="{
+    garmentType: 'tshirt',
+    copied: false,
+    colors: [
+        // --- HITAM & ABU-ABU (01 - 36) ---
+        { name: 'Jet Black', code: 'JB-01', hex: '#1A1A1A', fabric: 'Cotton Combed 24s' },
+        { name: 'Charcoal Grey', code: 'CG-02', hex: '#374151', fabric: 'Cotton Combed 24s' },
+        { name: 'Ash Grey', code: 'AG-03', hex: '#9CA3AF', fabric: 'Cotton Combed 30s' },
+        { name: 'Slate Grey', code: 'SL-04', hex: '#64748B', fabric: 'Cotton Combed 24s' },
+        { name: 'Ice Grey', code: 'IG-05', hex: '#D1D5DB', fabric: 'Cotton Combed 30s' },
+        { name: 'Graphite', code: 'GP-06', hex: '#2F3640', fabric: 'Cotton Combed 24s' },
+        { name: 'Storm Grey', code: 'SR-07', hex: '#475569', fabric: 'Cotton Combed 24s' },
+        { name: 'Stone Grey', code: 'SY-08', hex: '#A8A29E', fabric: 'Cotton Combed 30s' },
+        { name: 'Cloud Grey', code: 'CG-09', hex: '#E5E7EB', fabric: 'Cotton Combed 30s' },
+        { name: 'Silver Grey', code: 'SV-10', hex: '#C0C0C0', fabric: 'Cotton Combed 30s' },
+        { name: 'Pewter Grey', code: 'PW-11', hex: '#6C757D', fabric: 'Cotton Combed 24s' },
+        { name: 'Cinder Grey', code: 'CY-12', hex: '#495057', fabric: 'Cotton Combed 24s' },
+        { name: 'Slate Mist', code: 'SM-13', hex: '#94A3B8', fabric: 'Cotton Combed 30s' },
+        { name: 'Faded Charcoal', code: 'FC-14', hex: '#4B5563', fabric: 'Cotton Combed 24s' },
+        { name: 'Fog Grey', code: 'FG-15', hex: '#CBD5E1', fabric: 'Cotton Combed 30s' },
+        { name: 'Iron Grey', code: 'IR-16', hex: '#334155', fabric: 'Cotton Combed 24s' },
+        { name: 'Deep Charcoal', code: 'DC-17', hex: '#1F2937', fabric: 'Cotton Combed 24s' },
+        { name: 'Shadow Grey', code: 'SG-18', hex: '#52525B', fabric: 'Cotton Combed 24s' },
+        { name: 'Moonlight Grey', code: 'MG-19', hex: '#E2E8F0', fabric: 'Cotton Combed 30s' },
+        { name: 'Tarmac Grey', code: 'TG-20', hex: '#27272A', fabric: 'Cotton Combed 24s' },
+        { name: 'Obsidian Slate', code: 'OS-21', hex: '#18181B', fabric: 'Cotton Combed 24s' },
+        { name: 'Dark Graphite', code: 'DG-22', hex: '#1C1F24', fabric: 'Cotton Combed 24s' },
+        { name: 'Ashen Slate', code: 'AS-23', hex: '#5A6577', fabric: 'Cotton Combed 24s' },
+        { name: 'Cloud Mist', code: 'CM-24', hex: '#F1F5F9', fabric: 'Cotton Combed 30s' },
+        { name: 'Charcoal Moss', code: 'CM-25', hex: '#2B3A32', fabric: 'Cotton Combed 24s' },
+        { name: 'Forest Slate', code: 'FS-26', hex: '#233D34', fabric: 'Cotton Combed 24s' },
+        { name: 'Steel Slate', code: 'SS-27', hex: '#3B4A5A', fabric: 'Cotton Combed 24s' },
+        { name: 'Charcoal Pine', code: 'CP-28', hex: '#22332B', fabric: 'Cotton Combed 24s' },
+        { name: 'Night Slate', code: 'NS-29', hex: '#1E293B', fabric: 'Cotton Combed 24s' },
+        { name: 'Ash Charcoal', code: 'AC-30', hex: '#3F3F46', fabric: 'Cotton Combed 24s' },
+        { name: 'Soft Stone', code: 'SS-31', hex: '#D6D3D1', fabric: 'Cotton Combed 30s' },
+        { name: 'Carbon Ash', code: 'CA-32', hex: '#262626', fabric: 'Cotton Combed 24s' },
+        { name: 'Pebble Grey', code: 'PB-33', hex: '#A1A1AA', fabric: 'Cotton Combed 30s' },
+        { name: 'Dusk Slate', code: 'DS-34', hex: '#3F4E63', fabric: 'Cotton Combed 24s' },
+        { name: 'Silver Mist', code: 'SI-35', hex: '#E4E4E7', fabric: 'Cotton Combed 30s' },
+        { name: 'Pitch Carbon', code: 'PC-36', hex: '#121212', fabric: 'Cotton Combed 24s' },
+
+        // --- PUTIH & KREM (37 - 72) ---
+        { name: 'Broken White', code: 'BW-37', hex: '#F3EFE6', fabric: 'Cotton Combed 30s' },
+        { name: 'Cream', code: 'CM-38', hex: '#EAE0C8', fabric: 'Cotton Combed 30s' },
+        { name: 'Sand Beige', code: 'SD-39', hex: '#C2B280', fabric: 'Cotton Combed 30s' },
+        { name: 'Warm Ivory', code: 'WI-40', hex: '#FAF0CA', fabric: 'Cotton Combed 30s' },
+        { name: 'Champagne', code: 'CP-41', hex: '#F7E7CE', fabric: 'Cotton Combed 30s' },
+        { name: 'Sandstone', code: 'SS-42', hex: '#D6C7B2', fabric: 'Cotton Combed 30s' },
+        { name: 'Vanilla', code: 'VN-43', hex: '#F3E5AB', fabric: 'Cotton Combed 30s' },
+        { name: 'Almond Cream', code: 'AC-44', hex: '#EFECE6', fabric: 'Cotton Combed 30s' },
+        { name: 'Chalk White', code: 'CW-45', hex: '#F8F9FA', fabric: 'Cotton Combed 30s' },
+        { name: 'Oatmeal', code: 'OM-46', hex: '#DFD3C3', fabric: 'Cotton Combed 30s' },
+        { name: 'Buttercream', code: 'BC-47', hex: '#FFF3B0', fabric: 'Cotton Combed 30s' },
+        { name: 'Soft Warmth', code: 'SW-48', hex: '#F1FAEE', fabric: 'Cotton Combed 30s' },
+        { name: 'Honeydew', code: 'HD-49', hex: '#D8F3DC', fabric: 'Cotton Combed 30s' },
+        { name: 'Creamy Latte', code: 'KL-50', hex: '#E6CCB2', fabric: 'Cotton Combed 30s' },
+        { name: 'Frost White', code: 'FW-51', hex: '#F8FAFC', fabric: 'Cotton Combed 30s' },
+        { name: 'Soft Sand', code: 'SS-52', hex: '#E5DEC9', fabric: 'Cotton Combed 30s' },
+        { name: 'Warm Sand', code: 'WS-53', hex: '#D8C3A5', fabric: 'Cotton Combed 30s' },
+        { name: 'Toasted Almond', code: 'TA-54', hex: '#A68A64', fabric: 'Cotton Combed 30s' },
+        { name: 'Soft Linen', code: 'SL-55', hex: '#EDE0D4', fabric: 'Cotton Combed 30s' },
+        { name: 'Warm Bisque', code: 'WB-56', hex: '#F5E6CC', fabric: 'Cotton Combed 30s' },
+        { name: 'Butter Toast', code: 'BT-57', hex: '#D4A373', fabric: 'Cotton Combed 30s' },
+        { name: 'Pale Sky', code: 'PS-58', hex: '#E0F2FE', fabric: 'Cotton Combed 30s' },
+        { name: 'Warm Parchment', code: 'WP-59', hex: '#EDE6D6', fabric: 'Cotton Combed 30s' },
+        { name: 'Sandstone Mist', code: 'SM-60', hex: '#CBBBA0', fabric: 'Cotton Combed 30s' },
+        { name: 'Almond Latte', code: 'AL-61', hex: '#DFC5A7', fabric: 'Cotton Combed 30s' },
+        { name: 'Soft Butter', code: 'SB-62', hex: '#FEF9C3', fabric: 'Cotton Combed 30s' },
+        { name: 'Warm Clay', code: 'WC-63', hex: '#BC8A5F', fabric: 'Cotton Combed 24s' },
+        { name: 'Pale Ivory', code: 'PI-64', hex: '#FCFBF7', fabric: 'Cotton Combed 30s' },
+        { name: 'Sandstone Cream', code: 'SC-65', hex: '#E6DFD3', fabric: 'Cotton Combed 30s' },
+        { name: 'Pearl Ivory', code: 'PE-66', hex: '#FBF9F5', fabric: 'Cotton Combed 30s' },
+        { name: 'Linen Beige', code: 'LB-67', hex: '#D8CFC2', fabric: 'Cotton Combed 30s' },
+        { name: 'Porcelain Mist', code: 'PM-68', hex: '#F4F5F6', fabric: 'Cotton Combed 30s' },
+        { name: 'Oat Milk', code: 'OK-69', hex: '#E8DFD1', fabric: 'Cotton Combed 30s' },
+        { name: 'Ivory Silk', code: 'IS-70', hex: '#F7F3E8', fabric: 'Cotton Combed 30s' },
+        { name: 'Flaxen Cream', code: 'FC-71', hex: '#E3D5CA', fabric: 'Cotton Combed 30s' },
+        { name: 'Snow Drift', code: 'SD-72', hex: '#FAFAFA', fabric: 'Cotton Combed 30s' },
+
+        // --- COKELAT & TANAH (73 - 108) ---
+        { name: 'Terracotta', code: 'TC-73', hex: '#C96A4B', fabric: 'Cotton Combed 24s' },
+        { name: 'Mocca', code: 'MC-74', hex: '#7C5E48', fabric: 'Cotton Combed 24s' },
+        { name: 'Espresso', code: 'ES-75', hex: '#3E2723', fabric: 'Cotton Combed 24s' },
+        { name: 'Khaki', code: 'KH-76', hex: '#B5945B', fabric: 'Cotton Combed 24s' },
+        { name: 'Rust Brown', code: 'RT-77', hex: '#9A3412', fabric: 'Cotton Combed 24s' },
+        { name: 'Caramel', code: 'CL-78', hex: '#C68B59', fabric: 'Cotton Combed 24s' },
+        { name: 'Ochre', code: 'OC-79', hex: '#CC7722', fabric: 'Cotton Combed 24s' },
+        { name: 'Chestnut', code: 'CH-80', hex: '#5C3A21', fabric: 'Cotton Combed 24s' },
+        { name: 'Bronze', code: 'BZ-81', hex: '#CD7F32', fabric: 'Cotton Combed 24s' },
+        { name: 'Cinnamon', code: 'CN-82', hex: '#8B4513', fabric: 'Cotton Combed 24s' },
+        { name: 'Mahogany', code: 'MH-83', hex: '#4E1609', fabric: 'Cotton Combed 24s' },
+        { name: 'Umber', code: 'UB-84', hex: '#635147', fabric: 'Cotton Combed 24s' },
+        { name: 'Sienna', code: 'SN-85', hex: '#A0522D', fabric: 'Cotton Combed 24s' },
+        { name: 'Copper', code: 'CU-86', hex: '#B87333', fabric: 'Cotton Combed 24s' },
+        { name: 'Antique Gold', code: 'AT-87', hex: '#C5A059', fabric: 'Cotton Combed 24s' },
+        { name: 'Cacao Brown', code: 'CC-88', hex: '#4A2C2A', fabric: 'Cotton Combed 24s' },
+        { name: 'Toffee', code: 'TF-89', hex: '#9C6644', fabric: 'Cotton Combed 24s' },
+        { name: 'Hazelnut', code: 'HZ-90', hex: '#8D5B4C', fabric: 'Cotton Combed 24s' },
+        { name: 'Chestnut Rust', code: 'CR-91', hex: '#7F4F24', fabric: 'Cotton Combed 24s' },
+        { name: 'Caramel Wood', code: 'CW-92', hex: '#A47148', fabric: 'Cotton Combed 24s' },
+        { name: 'Sepia Brown', code: 'SP-93', hex: '#704214', fabric: 'Cotton Combed 24s' },
+        { name: 'Cocoa Mocha', code: 'KM-94', hex: '#5A3E36', fabric: 'Cotton Combed 24s' },
+        { name: 'Smoky Quartz', code: 'SQ-95', hex: '#5C5346', fabric: 'Cotton Combed 24s' },
+        { name: 'Walnut', code: 'WN-96', hex: '#5C4033', fabric: 'Cotton Combed 24s' },
+        { name: 'Cinnamon Nut', code: 'CN-97', hex: '#7C4D2B', fabric: 'Cotton Combed 24s' },
+        { name: 'Dark Espresso', code: 'DE-98', hex: '#2C1A12', fabric: 'Cotton Combed 24s' },
+        { name: 'Bitter Cocoa', code: 'BC-99', hex: '#432818', fabric: 'Cotton Combed 24s' },
+        { name: 'Caramel Biscuit', code: 'CB-100', hex: '#B07D4F', fabric: 'Cotton Combed 24s' },
+        { name: 'Rustic Terracotta', code: 'RT-101', hex: '#B45309', fabric: 'Cotton Combed 24s' },
+        { name: 'Smoked Walnut', code: 'SW-102', hex: '#4A3525', fabric: 'Cotton Combed 24s' },
+        { name: 'Maple Leaf', code: 'MP-103', hex: '#D95D39', fabric: 'Cotton Combed 24s' },
+        { name: 'Smoked Umber', code: 'SU-104', hex: '#4B3832', fabric: 'Cotton Combed 24s' },
+        { name: 'Canyon Rust', code: 'CR-105', hex: '#A84323', fabric: 'Cotton Combed 24s' },
+        { name: 'Bronze Bark', code: 'BB-106', hex: '#6F4E37', fabric: 'Cotton Combed 24s' },
+        { name: 'Cedar Wood', code: 'CW-107', hex: '#714935', fabric: 'Cotton Combed 24s' },
+        { name: 'Mocha Cocoa', code: 'MC-108', hex: '#4E342E', fabric: 'Cotton Combed 24s' },
+
+        // --- MERAH & MARUN (109 - 144) ---
+        { name: 'Crimson Red', code: 'CR-109', hex: '#DC2626', fabric: 'Cotton Combed 30s' },
+        { name: 'Maroon', code: 'MR-110', hex: '#6B1D26', fabric: 'Cotton Combed 24s' },
+        { name: 'Burgundy', code: 'BG-111', hex: '#4A1525', fabric: 'Cotton Combed 24s' },
+        { name: 'Wine Red', code: 'WR-112', hex: '#722F37', fabric: 'Cotton Combed 24s' },
+        { name: 'Oxblood', code: 'OB-113', hex: '#4A0404', fabric: 'Cotton Combed 24s' },
+        { name: 'Berry Red', code: 'BY-114', hex: '#9F1239', fabric: 'Cotton Combed 24s' },
+        { name: 'Brick Red', code: 'BK-115', hex: '#A4161A', fabric: 'Cotton Combed 24s' },
+        { name: 'Scarlet', code: 'SC-116', hex: '#E63946', fabric: 'Cotton Combed 30s' },
+        { name: 'Sangria', code: 'SA-117', hex: '#6A040F', fabric: 'Cotton Combed 24s' },
+        { name: 'Crimson Wine', code: 'CW-118', hex: '#800F2F', fabric: 'Cotton Combed 24s' },
+        { name: 'Rosewood', code: 'RW-119', hex: '#650D1B', fabric: 'Cotton Combed 24s' },
+        { name: 'Mahogany Red', code: 'MR-120', hex: '#590D22', fabric: 'Cotton Combed 24s' },
+        { name: 'Claret Red', code: 'CR-121', hex: '#7F1734', fabric: 'Cotton Combed 24s' },
+        { name: 'Chili Pepper', code: 'CP-122', hex: '#C1121F', fabric: 'Cotton Combed 24s' },
+        { name: 'Ruby Wine', code: 'RW-123', hex: '#881337', fabric: 'Cotton Combed 24s' },
+        { name: 'Rosewood Mist', code: 'RM-124', hex: '#A45A52', fabric: 'Cotton Combed 30s' },
+        { name: 'Brick Clay', code: 'BC-125', hex: '#B84A39', fabric: 'Cotton Combed 24s' },
+        { name: 'Crimson Berry', code: 'CB-126', hex: '#9B1B30', fabric: 'Cotton Combed 24s' },
+        { name: 'Coral Sunset', code: 'CS-127', hex: '#F43F5E', fabric: 'Cotton Combed 30s' },
+        { name: 'Dark Mahogany', code: 'DM-128', hex: '#3D0814', fabric: 'Cotton Combed 24s' },
+        { name: 'Rustic Copper', code: 'RC-129', hex: '#A65336', fabric: 'Cotton Combed 24s' },
+        { name: 'Deep Espresso', code: 'DE-130', hex: '#23140E', fabric: 'Cotton Combed 24s' },
+        { name: 'Saddle Tan', code: 'ST-131', hex: '#8B5A2B', fabric: 'Cotton Combed 24s' },
+        { name: 'Dark Claret', code: 'DC-132', hex: '#540B0E', fabric: 'Cotton Combed 24s' },
+        { name: 'Roasted Hazelnut', code: 'RH-133', hex: '#6B4423', fabric: 'Cotton Combed 24s' },
+        { name: 'Cinnamon Bark', code: 'CB-134', hex: '#7B3F00', fabric: 'Cotton Combed 24s' },
+        { name: 'Burgundy Wine', code: 'BW-135', hex: '#5C1127', fabric: 'Cotton Combed 24s' },
+        { name: 'Russet Wood', code: 'RW-136', hex: '#80461B', fabric: 'Cotton Combed 24s' },
+        { name: 'Espresso Roast', code: 'ER-137', hex: '#361F18', fabric: 'Cotton Combed 24s' },
+        { name: 'Garnet Red', code: 'GR-138', hex: '#7A1C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Velvet Cherry', code: 'VC-139', hex: '#9E192D', fabric: 'Cotton Combed 30s' },
+        { name: 'Spiced Brick', code: 'SB-140', hex: '#B5372A', fabric: 'Cotton Combed 24s' },
+        { name: 'Deep Cabernet', code: 'DC-141', hex: '#4B0C18', fabric: 'Cotton Combed 24s' },
+        { name: 'Terracotta Clay', code: 'TC-142', hex: '#BD4B38', fabric: 'Cotton Combed 24s' },
+        { name: 'Poppy Red', code: 'PR-143', hex: '#E11D48', fabric: 'Cotton Combed 30s' },
+        { name: 'Sienna Rust', code: 'SR-144', hex: '#8C3B2B', fabric: 'Cotton Combed 24s' },
+
+        // --- PINK & UNGU (145 - 180) ---
+        { name: 'Dusty Pink', code: 'DP-145', hex: '#D8A7B1', fabric: 'Cotton Combed 30s' },
+        { name: 'Lilac', code: 'LL-146', hex: '#C4B5FD', fabric: 'Cotton Combed 30s' },
+        { name: 'Plum', code: 'PL-147', hex: '#581C87', fabric: 'Cotton Combed 24s' },
+        { name: 'Lavender', code: 'LV-148', hex: '#A78BFA', fabric: 'Cotton Combed 30s' },
+        { name: 'Blush Rose', code: 'BR-149', hex: '#E5989B', fabric: 'Cotton Combed 30s' },
+        { name: 'Mauve', code: 'MV-150', hex: '#9D8189', fabric: 'Cotton Combed 30s' },
+        { name: 'Rose Quartz', code: 'RQ-151', hex: '#F4A2B5', fabric: 'Cotton Combed 30s' },
+        { name: 'Coral Pink', code: 'CP-152', hex: '#F87171', fabric: 'Cotton Combed 30s' },
+        { name: 'Mulberry', code: 'ML-153', hex: '#701A75', fabric: 'Cotton Combed 24s' },
+        { name: 'Blossom Pink', code: 'BP-154', hex: '#FBCFE8', fabric: 'Cotton Combed 30s' },
+        { name: 'Soft Lilac', code: 'SL-155', hex: '#DDD6FE', fabric: 'Cotton Combed 30s' },
+        { name: 'Dusty Lavender', code: 'DL-156', hex: '#B8A9C9', fabric: 'Cotton Combed 30s' },
+        { name: 'Peony Pink', code: 'PY-157', hex: '#F4ACB7', fabric: 'Cotton Combed 30s' },
+        { name: 'Aubergine', code: 'AB-158', hex: '#3D1E26', fabric: 'Cotton Combed 24s' },
+        { name: 'Melon Coral', code: 'MC-159', hex: '#F28482', fabric: 'Cotton Combed 30s' },
+        { name: 'Velvet Plum', code: 'VP-160', hex: '#5A189A', fabric: 'Cotton Combed 24s' },
+        { name: 'Orchid Mist', code: 'OM-161', hex: '#D8BBFF', fabric: 'Cotton Combed 30s' },
+        { name: 'Petal Pink', code: 'PP-162', hex: '#FFCCD5', fabric: 'Cotton Combed 30s' },
+        { name: 'Wisteria', code: 'WS-163', hex: '#C9ADA7', fabric: 'Cotton Combed 30s' },
+        { name: 'Salmon Blush', code: 'SB-164', hex: '#FA8072', fabric: 'Cotton Combed 30s' },
+        { name: 'Bubblegum Soft', code: 'BS-165', hex: '#F9A8D4', fabric: 'Cotton Combed 30s' },
+        { name: 'Magenta Rose', code: 'MG-166', hex: '#D946EF', fabric: 'Cotton Combed 30s' },
+        { name: 'Electric Violet', code: 'EV-167', hex: '#7C3AED', fabric: 'Cotton Combed 24s' },
+        { name: 'Cotton Candy', code: 'CC-168', hex: '#F472B6', fabric: 'Cotton Combed 30s' },
+        { name: 'Mulberry Wine', code: 'MW-169', hex: '#6D28D9', fabric: 'Cotton Combed 24s' },
+        { name: 'Rose Clay', code: 'RC-170', hex: '#D4A373', fabric: 'Cotton Combed 30s' },
+        { name: 'Blush Cream', code: 'BC-171', hex: '#FDE2E4', fabric: 'Cotton Combed 30s' },
+        { name: 'Deep Aubergine', code: 'DA-172', hex: '#2E1427', fabric: 'Cotton Combed 24s' },
+        { name: 'Orchid Bloom', code: 'OB-173', hex: '#C084FC', fabric: 'Cotton Combed 30s' },
+        { name: 'Nude Blush', code: 'NB-174', hex: '#E8B4B8', fabric: 'Cotton Combed 30s' },
+        { name: 'Soft Mauve', code: 'SM-175', hex: '#B5838D', fabric: 'Cotton Combed 30s' },
+        { name: 'Velvet Rose', code: 'VR-176', hex: '#BE185D', fabric: 'Cotton Combed 24s' },
+        { name: 'Midnight Plum', code: 'MP-177', hex: '#3B0764', fabric: 'Cotton Combed 24s' },
+        { name: 'Peach Quartz', code: 'PQ-178', hex: '#FBC4AB', fabric: 'Cotton Combed 30s' },
+        { name: 'Petal Rose', code: 'PR-179', hex: '#FDA4AF', fabric: 'Cotton Combed 30s' },
+        { name: 'Hibiscus Pink', code: 'HP-180', hex: '#EC4899', fabric: 'Cotton Combed 30s' },
+
+        // --- BIRU & TEAL (181 - 216) ---
+        { name: 'Navy Blue', code: 'NB-181', hex: '#1E2D4A', fabric: 'Cotton Combed 30s' },
+        { name: 'Sky Blue', code: 'SB-182', hex: '#60A5FA', fabric: 'Cotton Combed 30s' },
+        { name: 'Royal Blue', code: 'RB-183', hex: '#2563EB', fabric: 'Cotton Combed 30s' },
+        { name: 'Teal', code: 'TL-184', hex: '#0F766E', fabric: 'Cotton Combed 30s' },
+        { name: 'Denim Blue', code: 'DB-185', hex: '#3B5998', fabric: 'Cotton Combed 24s' },
+        { name: 'Baby Blue', code: 'BB-186', hex: '#93C5FD', fabric: 'Cotton Combed 30s' },
+        { name: 'Steel Blue', code: 'ST-187', hex: '#4682B4', fabric: 'Cotton Combed 24s' },
+        { name: 'Cyan Mist', code: 'CM-188', hex: '#67E8F9', fabric: 'Cotton Combed 30s' },
+        { name: 'Cobalt Blue', code: 'CB-189', hex: '#1D4ED8', fabric: 'Cotton Combed 24s' },
+        { name: 'Midnight Blue', code: 'MN-190', hex: '#191970', fabric: 'Cotton Combed 24s' },
+        { name: 'Periwinkle', code: 'PW-191', hex: '#818CF8', fabric: 'Cotton Combed 30s' },
+        { name: 'Powder Blue', code: 'PB-192', hex: '#BFDBFE', fabric: 'Cotton Combed 30s' },
+        { name: 'Cobalt Dark', code: 'CD-193', hex: '#1E3A8A', fabric: 'Cotton Combed 24s' },
+        { name: 'Seafoam', code: 'SF-194', hex: '#5EEAD4', fabric: 'Cotton Combed 30s' },
+        { name: 'Turquoise', code: 'TQ-195', hex: '#14B8A6', fabric: 'Cotton Combed 30s' },
+        { name: 'Ocean Blue', code: 'OB-196', hex: '#0284C7', fabric: 'Cotton Combed 30s' },
+        { name: 'Deep Teal', code: 'DT-197', hex: '#115E59', fabric: 'Cotton Combed 24s' },
+        { name: 'Cerulean Blue', code: 'CE-198', hex: '#2A9D8F', fabric: 'Cotton Combed 30s' },
+        { name: 'Slate Blue', code: 'SU-199', hex: '#5C7AEA', fabric: 'Cotton Combed 24s' },
+        { name: 'Indigo Night', code: 'IN-200', hex: '#2B2D42', fabric: 'Cotton Combed 24s' },
+        { name: 'Aqua Mint', code: 'AM-201', hex: '#76C893', fabric: 'Cotton Combed 30s' },
+        { name: 'Cobalt Sky', code: 'CS-202', hex: '#3A86FF', fabric: 'Cotton Combed 30s' },
+        { name: 'Deep Navy', code: 'DN-203', hex: '#14213D', fabric: 'Cotton Combed 24s' },
+        { name: 'Lagoon Blue', code: 'LB-204', hex: '#0096C7', fabric: 'Cotton Combed 30s' },
+        { name: 'Glacier Blue', code: 'GB-205', hex: '#ADE8F4', fabric: 'Cotton Combed 30s' },
+        { name: 'Baltic Blue', code: 'BL-206', hex: '#1D3557', fabric: 'Cotton Combed 24s' },
+        { name: 'Sky Mist', code: 'SK-207', hex: '#BAE6FD', fabric: 'Cotton Combed 30s' },
+        { name: 'Prussian Blue', code: 'PB-208', hex: '#003153', fabric: 'Cotton Combed 24s' },
+        { name: 'Dusk Blue', code: 'DS-209', hex: '#4A6FA5', fabric: 'Cotton Combed 24s' },
+        { name: 'Sapphire Deep', code: 'SD-210', hex: '#0F52BA', fabric: 'Cotton Combed 24s' },
+        { name: 'Aqua Sky', code: 'AS-211', hex: '#38BDF8', fabric: 'Cotton Combed 30s' },
+        { name: 'Nordic Blue', code: 'NB-212', hex: '#2B5B84', fabric: 'Cotton Combed 24s' },
+        { name: 'Iris Blue', code: 'IB-213', hex: '#4F46E5', fabric: 'Cotton Combed 30s' },
+        { name: 'Tropical Teal', code: 'TT-214', hex: '#0D9488', fabric: 'Cotton Combed 30s' },
+        { name: 'Periwinkle Mist', code: 'PM-215', hex: '#A5B4FC', fabric: 'Cotton Combed 30s' },
+        { name: 'Sea Mist', code: 'SM-216', hex: '#99F6E4', fabric: 'Cotton Combed 30s' },
+
+        // --- HIJAU (217 - 252) ---
+        { name: 'Sage Green', code: 'SG-217', hex: '#8FA392', fabric: 'Cotton Combed 30s' },
+        { name: 'Olive Drab', code: 'OD-218', hex: '#556B2F', fabric: 'Cotton Combed 24s' },
+        { name: 'Forest Green', code: 'FG-219', hex: '#1F4E3D', fabric: 'Cotton Combed 24s' },
+        { name: 'Mint Green', code: 'MT-220', hex: '#6EE7B7', fabric: 'Cotton Combed 30s' },
+        { name: 'Emerald Green', code: 'EM-221', hex: '#059669', fabric: 'Cotton Combed 30s' },
+        { name: 'Moss Green', code: 'MG-222', hex: '#4A5D23', fabric: 'Cotton Combed 24s' },
+        { name: 'Pine Green', code: 'PG-223', hex: '#2D4F3E', fabric: 'Cotton Combed 24s' },
+        { name: 'Pistachio', code: 'PS-224', hex: '#A3B18A', fabric: 'Cotton Combed 30s' },
+        { name: 'Mint Frost', code: 'MF-225', hex: '#A7F3D0', fabric: 'Cotton Combed 30s' },
+        { name: 'Hunter Green', code: 'HG-226', hex: '#355E3B', fabric: 'Cotton Combed 24s' },
+        { name: 'Jade Green', code: 'JD-227', hex: '#00A86B', fabric: 'Cotton Combed 30s' },
+        { name: 'Pine Mist', code: 'PM-228', hex: '#6B9080', fabric: 'Cotton Combed 30s' },
+        { name: 'Dark Olive', code: 'DO-229', hex: '#3D4C26', fabric: 'Cotton Combed 24s' },
+        { name: 'Fern Green', code: 'FR-230', hex: '#4F772D', fabric: 'Cotton Combed 24s' },
+        { name: 'Pistachio Cream', code: 'PC-231', hex: '#C7D59F', fabric: 'Cotton Combed 30s' },
+        { name: 'Cypress Green', code: 'CG-232', hex: '#264653', fabric: 'Cotton Combed 24s' },
+        { name: 'Clover Green', code: 'CV-233', hex: '#2A9134', fabric: 'Cotton Combed 30s' },
+        { name: 'Ice Mint', code: 'IM-234', hex: '#C8F7DC', fabric: 'Cotton Combed 30s' },
+        { name: 'Juniper Green', code: 'JG-235', hex: '#3A5A40', fabric: 'Cotton Combed 24s' },
+        { name: 'Leaf Green', code: 'LG-236', hex: '#4ADE80', fabric: 'Cotton Combed 30s' },
+        { name: 'Chartreuse', code: 'CT-237', hex: '#A3E635', fabric: 'Cotton Combed 30s' },
+        { name: 'Pine Olive', code: 'PO-238', hex: '#3B4D2B', fabric: 'Cotton Combed 24s' },
+        { name: 'Jungle Moss', code: 'JM-239', hex: '#2B4C3F', fabric: 'Cotton Combed 24s' },
+        { name: 'Pine Shadow', code: 'PS-240', hex: '#1B4332', fabric: 'Cotton Combed 24s' },
+        { name: 'Pale Pistachio', code: 'PP-241', hex: '#D4E09B', fabric: 'Cotton Combed 30s' },
+        { name: 'Jade Mist', code: 'JM-242', hex: '#84A98C', fabric: 'Cotton Combed 30s' },
+        { name: 'Meadow Green', code: 'MD-243', hex: '#65A30D', fabric: 'Cotton Combed 30s' },
+        { name: 'Evergreen Deep', code: 'ED-244', hex: '#14532D', fabric: 'Cotton Combed 24s' },
+        { name: 'Frost Mint', code: 'FM-245', hex: '#B8F2E6', fabric: 'Cotton Combed 30s' },
+        { name: 'Olive Moss', code: 'OM-246', hex: '#586F2E', fabric: 'Cotton Combed 24s' },
+        { name: 'Spruce Green', code: 'SP-247', hex: '#2C6E49', fabric: 'Cotton Combed 24s' },
+        { name: 'Lime Sorbet', code: 'LS-248', hex: '#BEF264', fabric: 'Cotton Combed 30s' },
+        { name: 'Teal Breeze', code: 'TB-249', hex: '#2DD4BF', fabric: 'Cotton Combed 30s' },
+        { name: 'Deep Pine', code: 'DP-250', hex: '#183A2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Spring Mint', code: 'SM-251', hex: '#34D399', fabric: 'Cotton Combed 30s' },
+        { name: 'Oceanic Teal', code: 'OT-252', hex: '#155E75', fabric: 'Cotton Combed 24s' },
+
+        // --- KUNING & ORANYE (253 - 288) ---
+        { name: 'Mustard', code: 'MS-253', hex: '#D4A017', fabric: 'Cotton Combed 30s' },
+        { name: 'Coral Orange', code: 'CO-254', hex: '#EA580C', fabric: 'Cotton Combed 24s' },
+        { name: 'Peach', code: 'PC-255', hex: '#FDBA74', fabric: 'Cotton Combed 30s' },
+        { name: 'Apricot', code: 'AP-256', hex: '#FB923C', fabric: 'Cotton Combed 30s' },
+        { name: 'Lemon Cream', code: 'LC-257', hex: '#FEF08A', fabric: 'Cotton Combed 30s' },
+        { name: 'Tangerine', code: 'TG-258', hex: '#F97316', fabric: 'Cotton Combed 30s' },
+        { name: 'Sunset Orange', code: 'SO-259', hex: '#FB923C', fabric: 'Cotton Combed 30s' },
+        { name: 'Honey Mustard', code: 'HM-260', hex: '#E09F3E', fabric: 'Cotton Combed 30s' },
+        { name: 'Amber Gold', code: 'AG-261', hex: '#F59E0B', fabric: 'Cotton Combed 30s' },
+        { name: 'Sunset Coral', code: 'SC-262', hex: '#FF7B54', fabric: 'Cotton Combed 30s' },
+        { name: 'Papaya', code: 'PY-263', hex: '#FFB26B', fabric: 'Cotton Combed 30s' },
+        { name: 'Soft Apricot', code: 'SA-264', hex: '#FDBA74', fabric: 'Cotton Combed 30s' },
+        { name: 'Peach Blossom', code: 'PB-265', hex: '#F6BD60', fabric: 'Cotton Combed 30s' },
+        { name: 'Sunbeam Yellow', code: 'SY-266', hex: '#FACC15', fabric: 'Cotton Combed 30s' },
+        { name: 'Golden Wheat', code: 'GW-267', hex: '#E9C46A', fabric: 'Cotton Combed 30s' },
+        { name: 'Apricot Cream', code: 'AC-268', hex: '#FED7AA', fabric: 'Cotton Combed 30s' },
+        { name: 'Lemon Sorbet', code: 'LS-269', hex: '#FDE047', fabric: 'Cotton Combed 30s' },
+        { name: 'Emerald Moss', code: 'EM-270', hex: '#166534', fabric: 'Cotton Combed 24s' },
+        { name: 'Velvet Indigo', code: 'VI-271', hex: '#241B5B', fabric: 'Cotton Combed 24s' },
+        { name: 'Dewy Mint', code: 'DM-272', hex: '#A8E6CF', fabric: 'Cotton Combed 30s' },
+        { name: 'Mist Lavender', code: 'ML-273', hex: '#C8B6FF', fabric: 'Cotton Combed 30s' },
+        { name: 'Sunny Amber', code: 'SA-274', hex: '#FBBF24', fabric: 'Cotton Combed 30s' },
+        { name: 'Faded Denim', code: 'FD-275', hex: '#5C768D', fabric: 'Cotton Combed 24s' },
+        { name: 'Shell Pink', code: 'SP-276', hex: '#FAD2E1', fabric: 'Cotton Combed 30s' },
+        { name: 'Alpine Pine', code: 'AP-277', hex: '#1F3A2E', fabric: 'Cotton Combed 24s' },
+        { name: 'Glacier Mist', code: 'GM-278', hex: '#CAF0F8', fabric: 'Cotton Combed 30s' },
+        { name: 'Berry Plum', code: 'BP-279', hex: '#86198F', fabric: 'Cotton Combed 24s' },
+        { name: 'Coral Blush', code: 'CB-280', hex: '#FB7185', fabric: 'Cotton Combed 30s' },
+        { name: 'Earth Olive', code: 'EO-281', hex: '#4F5D2F', fabric: 'Cotton Combed 24s' },
+        { name: 'Frost Lilac', code: 'FL-282', hex: '#E9D5FF', fabric: 'Cotton Combed 30s' },
+        { name: 'Lagoon Mint', code: 'LM-283', hex: '#52B788', fabric: 'Cotton Combed 30s' },
+        { name: 'Arctic Sky', code: 'AS-284', hex: '#7CC6FE', fabric: 'Cotton Combed 30s' },
+        { name: 'Peachy Nude', code: 'PN-285', hex: '#F4C2C2', fabric: 'Cotton Combed 30s' },
+        { name: 'Electric Cobalt', code: 'EC-286', hex: '#1D4ED8', fabric: 'Cotton Combed 30s' },
+        { name: 'Dusky Rose', code: 'DR-287', hex: '#C06C84', fabric: 'Cotton Combed 30s' },
+        { name: 'Deep Moss', code: 'DM-288', hex: '#2D3B1E', fabric: 'Cotton Combed 24s' },
+
+        // --- 289 - 332 ---
+        { name: 'Void Black', code: 'VB-289', hex: '#0D0D0D', fabric: 'Cotton Combed 24s' },
+        { name: 'Smoke Quartz', code: 'SQ-290', hex: '#71717A', fabric: 'Cotton Combed 24s' },
+        { name: 'Mist Grey', code: 'MG-291', hex: '#D4D4D8', fabric: 'Cotton Combed 30s' },
+        { name: 'Basalt Grey', code: 'BG-292', hex: '#383E42', fabric: 'Cotton Combed 24s' },
+        { name: 'Chalk Cream', code: 'CC-293', hex: '#F5F2EB', fabric: 'Cotton Combed 30s' },
+        { name: 'Macchiato', code: 'MC-294', hex: '#D2B48C', fabric: 'Cotton Combed 30s' },
+        { name: 'Whipped Oat', code: 'WO-295', hex: '#EFE6D8', fabric: 'Cotton Combed 30s' },
+        { name: 'Milk Tea', code: 'MT-296', hex: '#C8A98B', fabric: 'Cotton Combed 30s' },
+        { name: 'Latte Foam', code: 'LF-297', hex: '#F2E8D5', fabric: 'Cotton Combed 30s' },
+        { name: 'Cappuccino', code: 'CP-298', hex: '#A67B5B', fabric: 'Cotton Combed 24s' },
+        { name: 'Mocha Truffle', code: 'MT-299', hex: '#533529', fabric: 'Cotton Combed 24s' },
+        { name: 'Roasted Pecan', code: 'RP-300', hex: '#85583F', fabric: 'Cotton Combed 24s' },
+        { name: 'Amber Bark', code: 'AB-301', hex: '#784421', fabric: 'Cotton Combed 24s' },
+        { name: 'Spiced Ginger', code: 'SG-302', hex: '#B85D19', fabric: 'Cotton Combed 24s' },
+        { name: 'Warm Chestnut', code: 'WC-303', hex: '#6B3E26', fabric: 'Cotton Combed 24s' },
+        { name: 'Dark Truffle', code: 'DT-304', hex: '#3B231A', fabric: 'Cotton Combed 24s' },
+        { name: 'Crimson Flame', code: 'CF-305', hex: '#EF4444', fabric: 'Cotton Combed 30s' },
+        { name: 'Mulberry Jam', code: 'MJ-306', hex: '#681829', fabric: 'Cotton Combed 24s' },
+        { name: 'Velvet Wine', code: 'VW-307', hex: '#58111A', fabric: 'Cotton Combed 24s' },
+        { name: 'Chili Red', code: 'CR-308', hex: '#B91C1C', fabric: 'Cotton Combed 30s' },
+        { name: 'Cranberry', code: 'CB-309', hex: '#9B2226', fabric: 'Cotton Combed 24s' },
+        { name: 'Pomegranate', code: 'PM-310', hex: '#9E2A2B', fabric: 'Cotton Combed 24s' },
+        { name: 'Rose Petal', code: 'RP-311', hex: '#F4ACB7', fabric: 'Cotton Combed 30s' },
+        { name: 'Flamingo Pink', code: 'FP-312', hex: '#F472B6', fabric: 'Cotton Combed 30s' },
+        { name: 'Mauve Dusk', code: 'MD-313', hex: '#9A6B7E', fabric: 'Cotton Combed 30s' },
+        { name: 'Orchid Velvet', code: 'OV-314', hex: '#9333EA', fabric: 'Cotton Combed 24s' },
+        { name: 'Iris Mist', code: 'IM-315', hex: '#C7D2FE', fabric: 'Cotton Combed 30s' },
+        { name: 'Grape Wine', code: 'GW-316', hex: '#4C1D95', fabric: 'Cotton Combed 24s' },
+        { name: 'Berry Sorbet', code: 'BS-317', hex: '#DB2777', fabric: 'Cotton Combed 30s' },
+        { name: 'Lotus Pink', code: 'LP-318', hex: '#FBCFE8', fabric: 'Cotton Combed 30s' },
+        { name: 'Deep Sapphire', code: 'DS-319', hex: '#1E3A8A', fabric: 'Cotton Combed 24s' },
+        { name: 'Cerulean Sky', code: 'CS-320', hex: '#0284C7', fabric: 'Cotton Combed 30s' },
+        { name: 'Aqua Breeze', code: 'AB-321', hex: '#22D3EE', fabric: 'Cotton Combed 30s' },
+        { name: 'Midnight Navy', code: 'MN-322', hex: '#0F172A', fabric: 'Cotton Combed 24s' },
+        { name: 'Denim Wash', code: 'DW-323', hex: '#4B6B8A', fabric: 'Cotton Combed 24s' },
+        { name: 'Lagoon Mist', code: 'LM-324', hex: '#5EEAD4', fabric: 'Cotton Combed 30s' },
+        { name: 'Cobalt Wave', code: 'CW-325', hex: '#2563EB', fabric: 'Cotton Combed 30s' },
+        { name: 'Frost Sky', code: 'FS-326', hex: '#E0F2FE', fabric: 'Cotton Combed 30s' },
+        { name: 'Pacific Teal', code: 'PT-327', hex: '#0F766E', fabric: 'Cotton Combed 24s' },
+        { name: 'Powder Frost', code: 'PF-328', hex: '#DBEAFE', fabric: 'Cotton Combed 30s' },
+        { name: 'Deep Marine', code: 'DM-329', hex: '#164E63', fabric: 'Cotton Combed 24s' },
+        { name: 'Sky Glow', code: 'SG-330', hex: '#7DD3FC', fabric: 'Cotton Combed 30s' },
+        { name: 'Matcha Latte', code: 'ML-331', hex: '#98B475', fabric: 'Cotton Combed 30s' },
+        { name: 'Eucalyptus', code: 'EU-332', hex: '#5F8575', fabric: 'Cotton Combed 30s' },
+        // --- 333 - 1008 (Tambahan Katalog Lengkap) ---
+        { name: 'Deep Slate', code: 'TSC-333', hex: '#0C1C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Soft Slate', code: 'TSC-334', hex: '#1C0C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Muted Slate', code: 'TSC-335', hex: '#0C1C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Warm Slate', code: 'TSC-336', hex: '#1C1C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Cool Slate', code: 'TSC-337', hex: '#0C0C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Pale Slate', code: 'TSC-338', hex: '#1C0C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Rich Slate', code: 'TSC-339', hex: '#0C1C2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Dark Slate', code: 'TSC-340', hex: '#0C2C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Light Slate', code: 'TSC-341', hex: '#2C0C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Dusty Slate', code: 'TSC-342', hex: '#2C1C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Smoky Slate', code: 'TSC-343', hex: '#1C2C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Velvet Slate', code: 'TSC-344', hex: '#0C0C2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Crisp Slate', code: 'TSC-345', hex: '#2C0C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Frosted Slate', code: 'TSC-346', hex: '#1C0C2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Vintage Slate', code: 'TSC-347', hex: '#0C2C2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Urban Slate', code: 'TSC-348', hex: '#2C1C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Classic Slate', code: 'TSC-349', hex: '#1C2C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Subtle Slate', code: 'TSC-350', hex: '#2C2C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Bold Slate', code: 'TSC-351', hex: '#1C1C2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Raw Slate', code: 'TSC-352', hex: '#0C1C3C', fabric: 'Cotton Combed 24s' },
+        { name: 'Dusk Slate', code: 'TSC-353', hex: '#0C3C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Dawn Slate', code: 'TSC-354', hex: '#3C0C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Nordic Slate', code: 'TSC-355', hex: '#3C1C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Alpine Slate', code: 'TSC-356', hex: '#1C3C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Coastal Slate', code: 'TSC-357', hex: '#0C0C3C', fabric: 'Cotton Combed 24s' },
+        { name: 'Desert Slate', code: 'TSC-358', hex: '#2C2C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Royal Slate', code: 'TSC-359', hex: '#3C0C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Wild Slate', code: 'TSC-360', hex: '#2C3C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Meadow Slate', code: 'TSC-361', hex: '#1C0C3C', fabric: 'Cotton Combed 24s' },
+        { name: 'Studio Slate', code: 'TSC-362', hex: '#0C2C3C', fabric: 'Cotton Combed 24s' },
+        { name: 'Deep Charcoal', code: 'TSC-363', hex: '#0C3C2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Soft Charcoal', code: 'TSC-364', hex: '#3C1C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Muted Charcoal', code: 'TSC-365', hex: '#3C2C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Warm Charcoal', code: 'TSC-366', hex: '#1C3C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Cool Charcoal', code: 'TSC-367', hex: '#2C0C3C', fabric: 'Cotton Combed 24s' },
+        { name: 'Pale Charcoal', code: 'TSC-368', hex: '#1C2C2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Rich Charcoal', code: 'TSC-369', hex: '#3C0C2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Dark Charcoal', code: 'TSC-370', hex: '#2C3C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Light Charcoal', code: 'TSC-371', hex: '#0C1C4C', fabric: 'Cotton Combed 24s' },
+        { name: 'Dusty Charcoal', code: 'TSC-372', hex: '#2C2C2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Smoky Charcoal', code: 'TSC-373', hex: '#0C4C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Velvet Charcoal', code: 'TSC-374', hex: '#4C0C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Crisp Charcoal', code: 'TSC-375', hex: '#4C1C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Frosted Charcoal', code: 'TSC-376', hex: '#1C4C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Vintage Charcoal', code: 'TSC-377', hex: '#3C2C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Urban Charcoal', code: 'TSC-378', hex: '#0C0C4C', fabric: 'Cotton Combed 24s' },
+        { name: 'Classic Charcoal', code: 'TSC-379', hex: '#1C3C2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Subtle Charcoal', code: 'TSC-380', hex: '#3C3C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Bold Charcoal', code: 'TSC-381', hex: '#2C0C4C', fabric: 'Cotton Combed 24s' },
+        { name: 'Raw Charcoal', code: 'TSC-382', hex: '#4C0C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Dusk Charcoal', code: 'TSC-383', hex: '#1C0C4C', fabric: 'Cotton Combed 24s' },
+        { name: 'Dawn Charcoal', code: 'TSC-384', hex: '#2C3C2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Nordic Charcoal', code: 'TSC-385', hex: '#3C1C2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Alpine Charcoal', code: 'TSC-386', hex: '#0C2C4C', fabric: 'Cotton Combed 24s' },
+        { name: 'Coastal Charcoal', code: 'TSC-387', hex: '#0C4C2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Desert Charcoal', code: 'TSC-388', hex: '#4C2C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Royal Charcoal', code: 'TSC-389', hex: '#2C4C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Wild Charcoal', code: 'TSC-390', hex: '#1C2C3C', fabric: 'Cotton Combed 24s' },
+        { name: 'Meadow Charcoal', code: 'TSC-391', hex: '#3C3C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Studio Charcoal', code: 'TSC-392', hex: '#0C1C5C', fabric: 'Cotton Combed 24s' },
+        { name: 'Deep Graphite', code: 'TSC-393', hex: '#4C0C2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Soft Graphite', code: 'TSC-394', hex: '#3C0C3C', fabric: 'Cotton Combed 24s' },
+        { name: 'Muted Graphite', code: 'TSC-395', hex: '#2C0C5C', fabric: 'Cotton Combed 24s' },
+        { name: 'Warm Graphite', code: 'TSC-396', hex: '#0C5C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Cool Graphite', code: 'TSC-397', hex: '#5C0C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Pale Graphite', code: 'TSC-398', hex: '#5C1C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Rich Graphite', code: 'TSC-399', hex: '#1C5C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Dark Graphite', code: 'TSC-400', hex: '#0C0C5C', fabric: 'Cotton Combed 24s' },
+        { name: 'Light Graphite', code: 'TSC-401', hex: '#4C2C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Dusty Graphite', code: 'TSC-402', hex: '#1C3C3C', fabric: 'Cotton Combed 24s' },
+        { name: 'Smoky Graphite', code: 'TSC-403', hex: '#2C4C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Velvet Graphite', code: 'TSC-404', hex: '#1C0C5C', fabric: 'Cotton Combed 24s' },
+        { name: 'Crisp Graphite', code: 'TSC-405', hex: '#5C0C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Frosted Graphite', code: 'TSC-406', hex: '#3C3C2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Vintage Graphite', code: 'TSC-407', hex: '#0C2C5C', fabric: 'Cotton Combed 24s' },
+        { name: 'Urban Graphite', code: 'TSC-408', hex: '#0C5C2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Classic Graphite', code: 'TSC-409', hex: 'Cotton Combed 24s' ? '#5C2C0C' : '#5C2C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Subtle Graphite', code: 'TSC-410', hex: '#2C5C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Bold Graphite', code: 'TSC-411', hex: '#3C1C3C', fabric: 'Cotton Combed 24s' },
+        { name: 'Raw Graphite', code: 'TSC-412', hex: '#0C1C6C', fabric: 'Cotton Combed 24s' },
+        { name: 'Dusk Graphite', code: 'TSC-413', hex: '#3C0C4C', fabric: 'Cotton Combed 24s' },
+        { name: 'Dawn Graphite', code: 'TSC-414', hex: '#2C3C3C', fabric: 'Cotton Combed 24s' },
+        { name: 'Nordic Graphite', code: 'TSC-415', hex: '#0C6C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Alpine Graphite', code: 'TSC-416', hex: '#6C0C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Coastal Graphite', code: 'TSC-417', hex: '#6C1C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Desert Graphite', code: 'TSC-418', hex: '#1C6C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Royal Graphite', code: 'TSC-419', hex: '#4C3C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Wild Graphite', code: 'TSC-420', hex: '#5C0C2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Meadow Graphite', code: 'TSC-421', hex: '#0C0C6C', fabric: 'Cotton Combed 24s' },
+        { name: 'Studio Graphite', code: 'TSC-422', hex: '#3C3C3C', fabric: 'Cotton Combed 24s' },
+        { name: 'Deep Pewter', code: 'TSC-423', hex: '#1C0C6C', fabric: 'Cotton Combed 24s' },
+        { name: 'Soft Pewter', code: 'TSC-424', hex: '#6C0C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Muted Pewter', code: 'TSC-425', hex: '#0C2C6C', fabric: 'Cotton Combed 24s' },
+        { name: 'Warm Pewter', code: 'TSC-426', hex: '#0C6C2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Cool Pewter', code: 'TSC-427', hex: '#6C2C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Pale Pewter', code: 'TSC-428', hex: '#2C6C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Rich Pewter', code: 'TSC-429', hex: '#0C1C7C', fabric: 'Cotton Combed 24s' },
+        { name: 'Dark Pewter', code: 'TSC-430', hex: '#6C0C2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Light Pewter', code: 'TSC-431', hex: '#4C0C4C', fabric: 'Cotton Combed 24s' },
+        { name: 'Dusty Pewter', code: 'TSC-432', hex: '#0C7C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Smoky Pewter', code: 'TSC-433', hex: '#7C0C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Velvet Pewter', code: 'TSC-434', hex: '#7C1C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Crisp Pewter', code: 'TSC-435', hex: '#1C7C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Frosted Pewter', code: 'TSC-436', hex: '#0C0C7C', fabric: 'Cotton Combed 24s' },
+        { name: 'Vintage Pewter', code: 'TSC-437', hex: '#7C0C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Urban Pewter', code: 'TSC-438', hex: '#1C0C7C', fabric: 'Cotton Combed 24s' },
+        { name: 'Classic Pewter', code: 'TSC-439', hex: '#0C2C7C', fabric: 'Cotton Combed 24s' },
+        { name: 'Subtle Pewter', code: 'TSC-440', hex: '#0C7C2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Bold Pewter', code: 'TSC-441', hex: '#7C2C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Raw Pewter', code: 'TSC-442', hex: '#2C7C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Dusk Pewter', code: 'TSC-443', hex: '#0C1C8C', fabric: 'Cotton Combed 24s' },
+        { name: 'Dawn Pewter', code: 'TSC-444', hex: '#7C0C2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Nordic Pewter', code: 'TSC-445', hex: '#0C8C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Alpine Pewter', code: 'TSC-446', hex: '#8C0C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Coastal Pewter', code: 'TSC-447', hex: '#8C1C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Desert Pewter', code: 'TSC-448', hex: '#1C8C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Royal Pewter', code: 'TSC-449', hex: '#0C0C8C', fabric: 'Cotton Combed 24s' },
+        { name: 'Wild Pewter', code: 'TSC-450', hex: '#8C0C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Meadow Pewter', code: 'TSC-451', hex: '#1C0C8C', fabric: 'Cotton Combed 24s' },
+        { name: 'Studio Pewter', code: 'TSC-452', hex: '#0C2C8C', fabric: 'Cotton Combed 24s' },
+        { name: 'Deep Ash', code: 'TSC-453', hex: '#0C8C2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Soft Ash', code: 'TSC-454', hex: '#8C2C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Muted Ash', code: 'TSC-455', hex: '#2C8C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Warm Ash', code: 'TSC-456', hex: '#0C1C9C', fabric: 'Cotton Combed 24s' },
+        { name: 'Cool Ash', code: 'TSC-457', hex: '#8C0C2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Pale Ash', code: 'TSC-458', hex: '#0C9C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Rich Ash', code: 'TSC-459', hex: '#9C0C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Dark Ash', code: 'TSC-460', hex: '#9C1C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Light Ash', code: 'TSC-461', hex: '#1C9C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Dusty Ash', code: 'TSC-462', hex: '#0C0C9C', fabric: 'Cotton Combed 24s' },
+        { name: 'Smoky Ash', code: 'TSC-463', hex: '#9C0C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Velvet Ash', code: 'TSC-464', hex: '#1C0C9C', fabric: 'Cotton Combed 24s' },
+        { name: 'Crisp Ash', code: 'TSC-465', hex: '#0C2C9C', fabric: 'Cotton Combed 24s' },
+        { name: 'Frosted Ash', code: 'TSC-466', hex: '#0C9C2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Vintage Ash', code: 'TSC-467', hex: '#9C2C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Urban Ash', code: 'TSC-468', hex: '#2C9C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Classic Ash', code: 'TSC-469', hex: '#0C1CAC', fabric: 'Cotton Combed 24s' },
+        { name: 'Subtle Ash', code: 'TSC-470', hex: '#9C0C2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Bold Ash', code: 'TSC-471', hex: '#0CAC1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Raw Ash', code: 'TSC-472', hex: '#AC0C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Dusk Ash', code: 'TSC-473', hex: '#AC1C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Dawn Ash', code: 'TSC-474', hex: '#1CAC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Nordic Ash', code: 'TSC-475', hex: '#0C0CAC', fabric: 'Cotton Combed 24s' },
+        { name: 'Alpine Ash', code: 'TSC-476', hex: '#AC0C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Coastal Ash', code: 'TSC-477', hex: '#1C0CAC', fabric: 'Cotton Combed 24s' },
+        { name: 'Desert Ash', code: 'TSC-478', hex: '#0C2CAC', fabric: 'Cotton Combed 24s' },
+        { name: 'Royal Ash', code: 'TSC-479', hex: '#0CAC2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Wild Ash', code: 'TSC-480', hex: '#AC2C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Meadow Ash', code: 'TSC-481', hex: '#2CAC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Studio Ash', code: 'TSC-482', hex: '#0C1CBC', fabric: 'Cotton Combed 24s' },
+        { name: 'Deep Flint', code: 'TSC-483', hex: '#AC0C2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Soft Flint', code: 'TSC-484', hex: '#0CBC1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Muted Flint', code: 'TSC-485', hex: '#BC0C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Warm Flint', code: 'TSC-486', hex: '#BC1C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Cool Flint', code: 'TSC-487', hex: '#1CBC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Pale Flint', code: 'TSC-488', hex: '#0C0CBC', fabric: 'Cotton Combed 24s' },
+        { name: 'Rich Flint', code: 'TSC-489', hex: '#BC0C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Dark Flint', code: 'TSC-490', hex: '#1C0CBC', fabric: 'Cotton Combed 24s' },
+        { name: 'Light Flint', code: 'TSC-491', hex: '#0C2CBC', fabric: 'Cotton Combed 24s' },
+        { name: 'Dusty Flint', code: 'TSC-492', hex: '#0CBC2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Smoky Flint', code: 'TSC-493', hex: '#BC2C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Velvet Flint', code: 'TSC-494', hex: '#2CBC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Crisp Flint', code: 'TSC-495', hex: '#0C1CCC', fabric: 'Cotton Combed 24s' },
+        { name: 'Frosted Flint', code: 'TSC-496', hex: '#BC0C2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Vintage Flint', code: 'TSC-497', hex: '#0CCC1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Urban Flint', code: 'TSC-498', hex: '#CC0C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Classic Flint', code: 'TSC-499', hex: '#CC1C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Subtle Flint', code: 'TSC-500', hex: '#1CCC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Bold Flint', code: 'TSC-501', hex: '#0C0CCC', fabric: 'Cotton Combed 24s' },
+        { name: 'Raw Flint', code: 'TSC-502', hex: '#CC0C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Dusk Flint', code: 'TSC-503', hex: '#1C0CCC', fabric: 'Cotton Combed 24s' },
+        { name: 'Dawn Flint', code: 'TSC-504', hex: '#0C2CCC', fabric: 'Cotton Combed 24s' },
+        { name: 'Nordic Flint', code: 'TSC-505', hex: '#0CCC2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Alpine Flint', code: 'TSC-506', hex: '#CC2C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Coastal Flint', code: 'TSC-507', hex: '#2CCC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Desert Flint', code: 'TSC-508', hex: '#0C1CDC', fabric: 'Cotton Combed 24s' },
+        { name: 'Royal Flint', code: 'TSC-509', hex: '#CC0C2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Wild Flint', code: 'TSC-510', hex: '#0CDC1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Meadow Flint', code: 'TSC-511', hex: '#DC0C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Studio Flint', code: 'TSC-512', hex: '#DC1C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Deep Granite', code: 'TSC-513', hex: '#1CDC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Soft Granite', code: 'TSC-514', hex: '#0C0CDC', fabric: 'Cotton Combed 24s' },
+        { name: 'Muted Granite', code: 'TSC-515', hex: '#DC0C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Warm Granite', code: 'TSC-516', hex: '#1C0CDC', fabric: 'Cotton Combed 24s' },
+        { name: 'Cool Granite', code: 'TSC-517', hex: '#0C2CDC', fabric: 'Cotton Combed 24s' },
+        { name: 'Pale Granite', code: 'TSC-518', hex: '#0CDC2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Rich Granite', code: 'TSC-519', hex: '#DC2C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Dark Granite', code: 'TSC-520', hex: '#2CDC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Light Granite', code: 'TSC-521', hex: '#0C1CEC', fabric: 'Cotton Combed 24s' },
+        { name: 'Dusty Granite', code: 'TSC-522', hex: '#DC0C2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Smoky Granite', code: 'TSC-523', hex: '#0CEC1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Velvet Granite', code: 'TSC-524', hex: '#EC0C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Crisp Granite', code: 'TSC-525', hex: '#EC1C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Frosted Granite', code: 'TSC-526', hex: '#1CEC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Vintage Granite', code: 'TSC-527', hex: '#0C0CEC', fabric: 'Cotton Combed 24s' },
+        { name: 'Urban Granite', code: 'TSC-528', hex: '#EC0C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Classic Granite', code: 'TSC-529', hex: '#1C0CEC', fabric: 'Cotton Combed 24s' },
+        { name: 'Subtle Granite', code: 'TSC-530', hex: '#0C2CEC', fabric: 'Cotton Combed 24s' },
+        { name: 'Bold Granite', code: 'TSC-531', hex: '#0CEC2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Raw Granite', code: 'TSC-532', hex: '#EC2C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Dusk Granite', code: 'TSC-533', hex: '#2CEC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Dawn Granite', code: 'TSC-534', hex: '#0C1CFC', fabric: 'Cotton Combed 24s' },
+        { name: 'Nordic Granite', code: 'TSC-535', hex: '#EC0C2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Alpine Granite', code: 'TSC-536', hex: '#0CFC1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Coastal Granite', code: 'TSC-537', hex: '#FC0C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Desert Granite', code: 'TSC-538', hex: '#FC1C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Royal Granite', code: 'TSC-539', hex: '#1CFC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Wild Granite', code: 'TSC-540', hex: '#0C0CFC', fabric: 'Cotton Combed 24s' },
+        { name: 'Meadow Granite', code: 'TSC-541', hex: '#FC0C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Studio Granite', code: 'TSC-542', hex: '#1C0CFC', fabric: 'Cotton Combed 24s' },
+        { name: 'Deep Cinder', code: 'TSC-543', hex: '#0C2CFC', fabric: 'Cotton Combed 24s' },
+        { name: 'Soft Cinder', code: 'TSC-544', hex: '#0CFC2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Muted Cinder', code: 'TSC-545', hex: '#FC2C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Warm Cinder', code: 'TSC-546', hex: '#2CFC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Cool Cinder', code: 'TSC-547', hex: '#FC0C2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Pale Cinder', code: 'TSC-548', hex: '#FC0C3C', fabric: 'Cotton Combed 24s' },
+        { name: 'Rich Cinder', code: 'TSC-549', hex: '#FC3C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Dark Cinder', code: 'TSC-550', hex: '#3CFC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Light Cinder', code: 'TSC-551', hex: '#0C3CFC', fabric: 'Cotton Combed 24s' },
+        { name: 'Dusty Cinder', code: 'TSC-552', hex: '#FC0C4C', fabric: 'Cotton Combed 24s' },
+        { name: 'Smoky Cinder', code: 'TSC-553', hex: '#FC4C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Velvet Cinder', code: 'TSC-554', hex: '#4CFC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Crisp Cinder', code: 'TSC-555', hex: '#0C4CFC', fabric: 'Cotton Combed 24s' },
+        { name: 'Frosted Cinder', code: 'TSC-556', hex: '#FC0C5C', fabric: 'Cotton Combed 24s' },
+        { name: 'Vintage Cinder', code: 'TSC-557', hex: '#FC5C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Urban Cinder', code: 'TSC-558', hex: '#5CFC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Classic Cinder', code: 'TSC-559', hex: '#0C5CFC', fabric: 'Cotton Combed 24s' },
+        { name: 'Subtle Cinder', code: 'TSC-560', hex: '#FC0C6C', fabric: 'Cotton Combed 24s' },
+        { name: 'Bold Cinder', code: 'TSC-561', hex: '#FC6C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Raw Cinder', code: 'TSC-562', hex: '#6CFC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Dusk Cinder', code: 'TSC-563', hex: '#0C6CFC', fabric: 'Cotton Combed 24s' },
+        { name: 'Dawn Cinder', code: 'TSC-564', hex: '#FC0C7C', fabric: 'Cotton Combed 24s' },
+        { name: 'Nordic Cinder', code: 'TSC-565', hex: '#FC7C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Alpine Cinder', code: 'TSC-566', hex: '#7CFC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Coastal Cinder', code: 'TSC-567', hex: '#0C7CFC', fabric: 'Cotton Combed 24s' },
+        { name: 'Desert Cinder', code: 'TSC-568', hex: '#FC0C8C', fabric: 'Cotton Combed 24s' },
+        { name: 'Royal Cinder', code: 'TSC-569', hex: '#FC8C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Wild Cinder', code: 'TSC-570', hex: '#8CFC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Meadow Cinder', code: 'TSC-571', hex: '#0C8CFC', fabric: 'Cotton Combed 24s' },
+        { name: 'Studio Cinder', code: 'TSC-572', hex: '#FC0C9C', fabric: 'Cotton Combed 24s' },
+        { name: 'Deep Iron', code: 'TSC-573', hex: '#FC9C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Soft Iron', code: 'TSC-574', hex: '#9CFC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Muted Iron', code: 'TSC-575', hex: '#0C9CFC', fabric: 'Cotton Combed 24s' },
+        { name: 'Warm Iron', code: 'TSC-576', hex: '#FC0CAC', fabric: 'Cotton Combed 24s' },
+        { name: 'Cool Iron', code: 'TSC-577', hex: '#FCAC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Pale Iron', code: 'TSC-578', hex: '#ACFC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Rich Iron', code: 'TSC-579', hex: '#0CACFC', fabric: 'Cotton Combed 24s' },
+        { name: 'Dark Iron', code: 'TSC-580', hex: '#FC0CBC', fabric: 'Cotton Combed 24s' },
+        { name: 'Light Iron', code: 'TSC-581', hex: '#FCBC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Dusty Iron', code: 'TSC-582', hex: '#BCFC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Smoky Iron', code: 'TSC-583', hex: '#0CBCFC', fabric: 'Cotton Combed 24s' },
+        { name: 'Velvet Iron', code: 'TSC-584', hex: '#FC0CCC', fabric: 'Cotton Combed 24s' },
+        { name: 'Crisp Iron', code: 'TSC-585', hex: '#FCCC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Frosted Iron', code: 'TSC-586', hex: '#CCFC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Vintage Iron', code: 'TSC-587', hex: '#0CCCFC', fabric: 'Cotton Combed 24s' },
+        { name: 'Urban Iron', code: 'TSC-588', hex: '#FC0CDC', fabric: 'Cotton Combed 24s' },
+        { name: 'Classic Iron', code: 'TSC-589', hex: '#FCDC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Subtle Iron', code: 'TSC-590', hex: '#DCFC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Bold Iron', code: 'TSC-591', hex: '#0CDCFC', fabric: 'Cotton Combed 24s' },
+        { name: 'Raw Iron', code: 'TSC-592', hex: '#FC0CEC', fabric: 'Cotton Combed 24s' },
+        { name: 'Dusk Iron', code: 'TSC-593', hex: '#FCEC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Dawn Iron', code: 'TSC-594', hex: '#ECFC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Nordic Iron', code: 'TSC-595', hex: '#0CECFC', fabric: 'Cotton Combed 24s' },
+        { name: 'Alpine Iron', code: 'TSC-596', hex: '#FC0CFC', fabric: 'Cotton Combed 24s' },
+        { name: 'Coastal Iron', code: 'TSC-597', hex: '#FCFC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Desert Iron', code: 'TSC-598', hex: '#0CFCFC', fabric: 'Cotton Combed 24s' },
+        { name: 'Deep Quartz', code: 'TSC-599', hex: '#3C3C3C', fabric: 'Cotton Combed 24s' },
+        { name: 'Soft Quartz', code: 'TSC-600', hex: '#1C0C6C', fabric: 'Cotton Combed 24s' },
+        { name: 'Muted Quartz', code: 'TSC-601', hex: '#6C0C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Warm Quartz', code: 'TSC-602', hex: '#0C2C6C', fabric: 'Cotton Combed 24s' },
+        { name: 'Cool Quartz', code: 'TSC-603', hex: '#0C6C2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Pale Quartz', code: 'TSC-604', hex: '#6C2C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Rich Quartz', code: 'TSC-605', hex: '#2C6C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Dark Quartz', code: 'TSC-606', hex: '#0C1C7C', fabric: 'Cotton Combed 24s' },
+        { name: 'Light Quartz', code: 'TSC-607', hex: '#6C0C2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Dusty Quartz', code: 'TSC-608', hex: '#4C0C4C', fabric: 'Cotton Combed 24s' },
+        { name: 'Smoky Quartz', code: 'TSC-609', hex: '#0C7C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Velvet Quartz', code: 'TSC-610', hex: '#7C0C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Crisp Quartz', code: 'TSC-611', hex: '#7C1C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Frosted Quartz', code: 'TSC-612', hex: '#1C7C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Vintage Quartz', code: 'TSC-613', hex: '#0C0C7C', fabric: 'Cotton Combed 24s' },
+        { name: 'Urban Quartz', code: 'TSC-614', hex: '#7C0C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Classic Quartz', code: 'TSC-615', hex: '#1C0C7C', fabric: 'Cotton Combed 24s' },
+        { name: 'Subtle Quartz', code: 'TSC-616', hex: '#0C2C7C', fabric: 'Cotton Combed 24s' },
+        { name: 'Bold Quartz', code: 'TSC-617', hex: '#0C7C2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Raw Quartz', code: 'TSC-618', hex: '#7C2C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Dusk Quartz', code: 'TSC-619', hex: '#2C7C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Dawn Quartz', code: 'TSC-620', hex: '#0C1C8C', fabric: 'Cotton Combed 24s' },
+        { name: 'Nordic Quartz', code: 'TSC-621', hex: '#7C0C2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Alpine Quartz', code: 'TSC-622', hex: 'Cotton Combed 24s' ? '#0C8C1C' : '#0C8C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Coastal Quartz', code: 'TSC-623', hex: '#8C0C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Desert Quartz', code: 'TSC-624', hex: '#8C1C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Royal Quartz', code: 'TSC-625', hex: '#1C8C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Wild Quartz', code: 'TSC-626', hex: '#0C0C8C', fabric: 'Cotton Combed 24s' },
+        { name: 'Meadow Quartz', code: 'TSC-627', hex: '#8C0C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Studio Quartz', code: 'TSC-628', hex: '#1C0C8C', fabric: 'Cotton Combed 24s' },
+        { name: 'Deep Basalt', code: 'TSC-629', hex: '#0C2C8C', fabric: 'Cotton Combed 24s' },
+        { name: 'Soft Basalt', code: 'TSC-630', hex: '#0C8C2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Muted Basalt', code: 'TSC-631', hex: '#8C2C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Warm Basalt', code: 'TSC-632', hex: '#2C8C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Cool Basalt', code: 'TSC-633', hex: '#0C1C9C', fabric: 'Cotton Combed 24s' },
+        { name: 'Pale Basalt', code: 'TSC-634', hex: '#8C0C2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Rich Basalt', code: 'TSC-635', hex: '#0C9C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Dark Basalt', code: 'TSC-636', hex: '#9C0C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Light Basalt', code: 'TSC-637', hex: '#9C1C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Dusty Basalt', code: 'TSC-638', hex: '#1C9C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Smoky Basalt', code: 'TSC-639', hex: '#0C0C9C', fabric: 'Cotton Combed 24s' },
+        { name: 'Velvet Basalt', code: 'TSC-640', hex: '#9C0C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Crisp Basalt', code: 'TSC-641', hex: '#1C0C9C', fabric: 'Cotton Combed 24s' },
+        { name: 'Frosted Basalt', code: 'TSC-642', hex: '#0C2C9C', fabric: 'Cotton Combed 24s' },
+        { name: 'Vintage Basalt', code: 'TSC-643', hex: '#0C9C2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Urban Basalt', code: 'TSC-644', hex: '#9C2C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Classic Basalt', code: 'TSC-645', hex: '#2C9C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Subtle Basalt', code: 'TSC-646', hex: '#0C1CAC', fabric: 'Cotton Combed 24s' },
+        { name: 'Bold Basalt', code: 'TSC-647', hex: '#9C0C2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Raw Basalt', code: 'TSC-648', hex: '#0CAC1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Dusk Basalt', code: 'TSC-649', hex: '#AC0C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Dawn Basalt', code: 'TSC-650', hex: '#AC1C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Nordic Basalt', code: 'TSC-651', hex: '#1CAC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Alpine Basalt', code: 'TSC-652', hex: '#0C0CAC', fabric: 'Cotton Combed 24s' },
+        { name: 'Coastal Basalt', code: 'TSC-653', hex: '#AC0C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Desert Basalt', code: 'TSC-654', hex: '#1C0CAC', fabric: 'Cotton Combed 24s' },
+        { name: 'Royal Basalt', code: 'TSC-655', hex: '#0C2CAC', fabric: 'Cotton Combed 24s' },
+        { name: 'Wild Basalt', code: 'TSC-656', hex: '#0CAC2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Meadow Basalt', code: 'TSC-657', hex: '#AC2C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Studio Basalt', code: 'TSC-658', hex: '#2CAC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Deep Fog', code: 'TSC-659', hex: '#0C1CBC', fabric: 'Cotton Combed 24s' },
+        { name: 'Soft Fog', code: 'TSC-660', hex: '#AC0C2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Muted Fog', code: 'TSC-661', hex: '#0CBC1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Warm Fog', code: 'TSC-662', hex: '#BC0C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Cool Fog', code: 'TSC-663', hex: '#BC1C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Pale Fog', code: 'TSC-664', hex: '#1CBC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Rich Fog', code: 'TSC-665', hex: '#0C0CBC', fabric: 'Cotton Combed 24s' },
+        { name: 'Dark Fog', code: 'TSC-666', hex: '#BC0C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Light Fog', code: 'TSC-667', hex: '#1C0CBC', fabric: 'Cotton Combed 24s' },
+        { name: 'Dusty Fog', code: 'TSC-668', hex: '#0C2CBC', fabric: 'Cotton Combed 24s' },
+        { name: 'Smoky Fog', code: 'TSC-669', hex: '#0CBC2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Velvet Fog', code: 'TSC-670', hex: '#BC2C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Crisp Fog', code: 'TSC-671', hex: '#2CBC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Frosted Fog', code: 'TSC-672', hex: '#0C1CCC', fabric: 'Cotton Combed 24s' },
+        { name: 'Vintage Fog', code: 'TSC-673', hex: '#BC0C2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Urban Fog', code: 'TSC-674', hex: '#0CCC1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Classic Fog', code: 'TSC-675', hex: '#CC0C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Subtle Fog', code: 'TSC-676', hex: '#CC1C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Bold Fog', code: 'TSC-677', hex: '#1CCC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Raw Fog', code: 'TSC-678', hex: '#0C0CCC', fabric: 'Cotton Combed 24s' },
+        { name: 'Dusk Fog', code: 'TSC-679', hex: '#CC0C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Dawn Fog', code: 'TSC-680', hex: '#1C0CCC', fabric: 'Cotton Combed 24s' },
+        { name: 'Nordic Fog', code: 'TSC-681', hex: '#0C2CCC', fabric: 'Cotton Combed 24s' },
+        { name: 'Alpine Fog', code: 'TSC-682', hex: '#0CCC2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Coastal Fog', code: 'TSC-683', hex: '#CC2C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Desert Fog', code: 'TSC-684', hex: '#2CCC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Royal Fog', code: 'TSC-685', hex: '#0C1CDC', fabric: 'Cotton Combed 24s' },
+        { name: 'Wild Fog', code: 'TSC-686', hex: '#CC0C2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Meadow Fog', code: 'TSC-687', hex: '#0CDC1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Studio Fog', code: 'TSC-688', hex: '#DC0C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Deep Ivory', code: 'TSC-689', hex: '#DC1C0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Soft Ivory', code: 'TSC-690', hex: '#1CDC0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Muted Ivory', code: 'TSC-691', hex: '#0C0CDC', fabric: 'Cotton Combed 30s' },
+        { name: 'Warm Ivory', code: 'TSC-692', hex: '#DC0C1C', fabric: 'Cotton Combed 30s' },
+        { name: 'Cool Ivory', code: 'TSC-693', hex: '#1C0CDC', fabric: 'Cotton Combed 30s' },
+        { name: 'Pale Ivory', code: 'TSC-694', hex: '#0C2CDC', fabric: 'Cotton Combed 30s' },
+        { name: 'Rich Ivory', code: 'TSC-695', hex: '#0CDC2C', fabric: 'Cotton Combed 30s' },
+        { name: 'Dark Ivory', code: 'TSC-696', hex: '#DC2C0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Light Ivory', code: 'TSC-697', hex: '#2CDC0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Dusty Ivory', code: 'TSC-698', hex: '#0C1CEC', fabric: 'Cotton Combed 30s' },
+        { name: 'Smoky Ivory', code: 'TSC-699', hex: '#DC0C2C', fabric: 'Cotton Combed 30s' },
+        { name: 'Velvet Ivory', code: 'TSC-700', hex: '#0CEC1C', fabric: 'Cotton Combed 30s' },
+        { name: 'Crisp Ivory', code: 'TSC-701', hex: '#EC0C0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Frosted Ivory', code: 'TSC-702', hex: '#EC1C0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Vintage Ivory', code: 'TSC-703', hex: '#1CEC0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Urban Ivory', code: 'TSC-704', hex: '#0C0CEC', fabric: 'Cotton Combed 30s' },
+        { name: 'Classic Ivory', code: 'TSC-705', hex: '#EC0C1C', fabric: 'Cotton Combed 30s' },
+        { name: 'Subtle Ivory', code: 'TSC-706', hex: '#1C0CEC', fabric: 'Cotton Combed 30s' },
+        { name: 'Bold Ivory', code: 'TSC-707', hex: '#0C2CEC', fabric: 'Cotton Combed 30s' },
+        { name: 'Raw Ivory', code: 'TSC-708', hex: '#0CEC2C', fabric: 'Cotton Combed 30s' },
+        { name: 'Dusk Ivory', code: 'TSC-709', hex: '#EC2C0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Dawn Ivory', code: 'TSC-710', hex: '#2CEC0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Nordic Ivory', code: 'TSC-711', hex: '#0C1CFC', fabric: 'Cotton Combed 30s' },
+        { name: 'Alpine Ivory', code: 'TSC-712', hex: '#EC0C2C', fabric: 'Cotton Combed 30s' },
+        { name: 'Coastal Ivory', code: 'TSC-713', hex: '#0CFC1C', fabric: 'Cotton Combed 30s' },
+        { name: 'Desert Ivory', code: 'TSC-714', hex: '#FC0C0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Royal Ivory', code: 'TSC-715', hex: '#FC1C0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Wild Ivory', code: 'TSC-716', hex: '#1CFC0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Meadow Ivory', code: 'TSC-717', hex: '#0C0CFC', fabric: 'Cotton Combed 30s' },
+        { name: 'Studio Ivory', code: 'TSC-718', hex: '#FC0C1C', fabric: 'Cotton Combed 30s' },
+        { name: 'Deep Cream', code: 'TSC-719', hex: '#1C0CFC', fabric: 'Cotton Combed 30s' },
+        { name: 'Soft Cream', code: 'TSC-720', hex: '#0C2CFC', fabric: 'Cotton Combed 30s' },
+        { name: 'Muted Cream', code: 'TSC-721', hex: '#0CFC2C', fabric: 'Cotton Combed 30s' },
+        { name: 'Warm Cream', code: 'TSC-722', hex: '#FC2C0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Cool Cream', code: 'TSC-723', hex: '#2CFC0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Pale Cream', code: 'TSC-724', hex: '#FC0C2C', fabric: 'Cotton Combed 30s' },
+        { name: 'Rich Cream', code: 'TSC-725', hex: '#FC0C3C', fabric: 'Cotton Combed 30s' },
+        { name: 'Dark Cream', code: 'TSC-726', hex: '#FC3C0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Light Cream', code: 'TSC-727', hex: '#3CFC0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Dusty Cream', code: 'TSC-728', hex: '#0C3CFC', fabric: 'Cotton Combed 30s' },
+        { name: 'Smoky Cream', code: 'TSC-729', hex: '#FC0C4C', fabric: 'Cotton Combed 30s' },
+        { name: 'Velvet Cream', code: 'TSC-730', hex: '#FC4C0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Crisp Cream', code: 'TSC-731', hex: '#4CFC0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Frosted Cream', code: 'TSC-732', hex: '#0C4CFC', fabric: 'Cotton Combed 30s' },
+        { name: 'Vintage Cream', code: 'TSC-733', hex: '#FC0C5C', fabric: 'Cotton Combed 30s' },
+        { name: 'Urban Cream', code: 'TSC-734', hex: '#FC5C0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Classic Cream', code: 'TSC-735', hex: '#5CFC0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Subtle Cream', code: 'TSC-736', hex: '#0C5CFC', fabric: 'Cotton Combed 30s' },
+        { name: 'Bold Cream', code: 'TSC-737', hex: '#FC0C6C', fabric: 'Cotton Combed 30s' },
+        { name: 'Raw Cream', code: 'TSC-738', hex: '#FC6C0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Dusk Cream', code: 'TSC-739', hex: '#6CFC0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Dawn Cream', code: 'TSC-740', hex: '#0C6CFC', fabric: 'Cotton Combed 30s' },
+        { name: 'Nordic Cream', code: 'TSC-741', hex: '#FC0C7C', fabric: 'Cotton Combed 30s' },
+        { name: 'Alpine Cream', code: 'TSC-742', hex: '#FC7C0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Coastal Cream', code: 'TSC-743', hex: '#7CFC0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Desert Cream', code: 'TSC-744', hex: '#0C7CFC', fabric: 'Cotton Combed 30s' },
+        { name: 'Royal Cream', code: 'TSC-745', hex: '#FC0C8C', fabric: 'Cotton Combed 30s' },
+        { name: 'Wild Cream', code: 'TSC-746', hex: '#FC8C0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Meadow Cream', code: 'TSC-747', hex: '#8CFC0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Studio Cream', code: 'TSC-748', hex: '#0C8CFC', fabric: 'Cotton Combed 30s' },
+        { name: 'Deep Oat', code: 'TSC-749', hex: '#FC0C9C', fabric: 'Cotton Combed 30s' },
+        { name: 'Soft Oat', code: 'TSC-750', hex: '#FC9C0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Muted Oat', code: 'TSC-751', hex: '#9CFC0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Warm Oat', code: 'TSC-752', hex: '#0C9CFC', fabric: 'Cotton Combed 30s' },
+        { name: 'Cool Oat', code: 'TSC-753', hex: '#FC0CAC', fabric: 'Cotton Combed 30s' },
+        { name: 'Pale Oat', code: 'TSC-754', hex: '#FCAC0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Rich Oat', code: 'TSC-755', hex: '#ACFC0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Dark Oat', code: 'TSC-756', hex: '#0CACFC', fabric: 'Cotton Combed 30s' },
+        { name: 'Light Oat', code: 'TSC-757', hex: '#FC0CBC', fabric: 'Cotton Combed 30s' },
+        { name: 'Dusty Oat', code: 'TSC-758', hex: '#FCBC0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Smoky Oat', code: 'TSC-759', hex: '#BCFC0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Velvet Oat', code: 'TSC-760', hex: '#0CBCFC', fabric: 'Cotton Combed 30s' },
+        { name: 'Crisp Oat', code: 'TSC-761', hex: '#FC0CCC', fabric: 'Cotton Combed 30s' },
+        { name: 'Frosted Oat', code: 'TSC-762', hex: '#FCCC0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Vintage Oat', code: 'TSC-763', hex: '#CCFC0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Urban Oat', code: 'TSC-764', hex: '#0CCCFC', fabric: 'Cotton Combed 30s' },
+        { name: 'Classic Oat', code: 'TSC-765', hex: '#FC0CDC', fabric: 'Cotton Combed 30s' },
+        { name: 'Subtle Oat', code: 'TSC-766', hex: '#FCDC0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Bold Oat', code: 'TSC-767', hex: '#DCFC0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Raw Oat', code: 'TSC-768', hex: '#0CDCFC', fabric: 'Cotton Combed 30s' },
+        { name: 'Dusk Oat', code: 'TSC-769', hex: '#FC0CEC', fabric: 'Cotton Combed 30s' },
+        { name: 'Dawn Oat', code: 'TSC-770', hex: '#FCEC0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Nordic Oat', code: 'TSC-771', hex: '#ECFC0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Alpine Oat', code: 'TSC-772', hex: '#0CECFC', fabric: 'Cotton Combed 30s' },
+        { name: 'Coastal Oat', code: 'TSC-773', hex: '#FC0CFC', fabric: 'Cotton Combed 30s' },
+        { name: 'Desert Oat', code: 'TSC-774', hex: '#FCFC0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Royal Oat', code: 'TSC-775', hex: '#0CFCFC', fabric: 'Cotton Combed 30s' },
+        { name: 'Wild Oat', code: 'TSC-776', hex: '#3C3C3C', fabric: 'Cotton Combed 30s' },
+        { name: 'Meadow Oat', code: 'TSC-777', hex: '#1C0C6C', fabric: 'Cotton Combed 30s' },
+        { name: 'Studio Oat', code: 'TSC-778', hex: '#6C0C1C', fabric: 'Cotton Combed 30s' },
+        { name: 'Deep Linen', code: 'TSC-779', hex: '#0C2C6C', fabric: 'Cotton Combed 30s' },
+        { name: 'Soft Linen', code: 'TSC-780', hex: '#0C6C2C', fabric: 'Cotton Combed 30s' },
+        { name: 'Muted Linen', code: 'TSC-781', hex: '#6C2C0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Warm Linen', code: 'TSC-782', hex: '#2C6C0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Cool Linen', code: 'TSC-783', hex: '#0C1C7C', fabric: 'Cotton Combed 30s' },
+        { name: 'Pale Linen', code: 'TSC-784', hex: '#6C0C2C', fabric: 'Cotton Combed 30s' },
+        { name: 'Rich Linen', code: 'TSC-785', hex: '#4C0C4C', fabric: 'Cotton Combed 30s' },
+        { name: 'Dark Linen', code: 'TSC-786', hex: '#0C7C1C', fabric: 'Cotton Combed 30s' },
+        { name: 'Light Linen', code: 'TSC-787', hex: '#7C0C0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Dusty Linen', code: 'TSC-788', hex: '#7C1C0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Smoky Linen', code: 'TSC-789', hex: '#1C7C0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Velvet Linen', code: 'TSC-790', hex: '#0C0C7C', fabric: 'Cotton Combed 30s' },
+        { name: 'Crisp Linen', code: 'TSC-791', hex: '#7C0C1C', fabric: 'Cotton Combed 30s' },
+        { name: 'Frosted Linen', code: 'TSC-792', hex: '#1C0C7C', fabric: 'Cotton Combed 30s' },
+        { name: 'Vintage Linen', code: 'TSC-793', hex: '#0C2C7C', fabric: 'Cotton Combed 30s' },
+        { name: 'Urban Linen', code: 'TSC-794', hex: '#0C7C2C', fabric: 'Cotton Combed 30s' },
+        { name: 'Classic Linen', code: 'TSC-795', hex: '#7C2C0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Subtle Linen', code: 'TSC-796', hex: '#2C7C0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Bold Linen', code: 'TSC-797', hex: '#0C1C8C', fabric: 'Cotton Combed 30s' },
+        { name: 'Raw Linen', code: 'TSC-798', hex: '#7C0C2C', fabric: 'Cotton Combed 30s' },
+        { name: 'Dusk Linen', code: 'TSC-799', hex: '#0C8C1C', fabric: 'Cotton Combed 30s' },
+        { name: 'Dawn Linen', code: 'TSC-800', hex: '#8C0C0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Nordic Linen', code: 'TSC-801', hex: '#8C1C0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Alpine Linen', code: 'TSC-802', hex: '#1C8C0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Coastal Linen', code: 'TSC-803', hex: '#0C0C8C', fabric: 'Cotton Combed 30s' },
+        { name: 'Desert Linen', code: 'TSC-804', hex: '#8C0C1C', fabric: 'Cotton Combed 30s' },
+        { name: 'Royal Linen', code: 'TSC-805', hex: '#1C0C8C', fabric: 'Cotton Combed 30s' },
+        { name: 'Wild Linen', code: 'TSC-806', hex: '#0C2C8C', fabric: 'Cotton Combed 30s' },
+        { name: 'Meadow Linen', code: 'TSC-807', hex: '#0C8C2C', fabric: 'Cotton Combed 30s' },
+        { name: 'Studio Linen', code: 'TSC-808', hex: '#8C2C0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Deep Chalk', code: 'TSC-809', hex: '#2C8C0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Soft Chalk', code: 'TSC-810', hex: '#0C1C9C', fabric: 'Cotton Combed 30s' },
+        { name: 'Muted Chalk', code: 'TSC-811', hex: '#8C0C2C', fabric: 'Cotton Combed 30s' },
+        { name: 'Warm Chalk', code: 'TSC-812', hex: '#0C9C1C', fabric: 'Cotton Combed 30s' },
+        { name: 'Cool Chalk', code: 'TSC-813', hex: '#9C0C0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Pale Chalk', code: 'TSC-814', hex: '#9C1C0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Rich Chalk', code: 'TSC-815', hex: '#1C9C0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Dark Chalk', code: 'TSC-816', hex: '#0C0C9C', fabric: 'Cotton Combed 30s' },
+        { name: 'Light Chalk', code: 'TSC-817', hex: '#9C0C1C', fabric: 'Cotton Combed 30s' },
+        { name: 'Dusty Chalk', code: 'TSC-818', hex: '#1C0C9C', fabric: 'Cotton Combed 30s' },
+        { name: 'Smoky Chalk', code: 'TSC-819', hex: '#0C2C9C', fabric: 'Cotton Combed 30s' },
+        { name: 'Velvet Chalk', code: 'TSC-820', hex: '#0C9C2C', fabric: 'Cotton Combed 30s' },
+        { name: 'Crisp Chalk', code: 'TSC-821', hex: '#9C2C0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Frosted Chalk', code: 'TSC-822', hex: '#2C9C0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Vintage Chalk', code: 'TSC-823', hex: '#0C1CAC', fabric: 'Cotton Combed 30s' },
+        { name: 'Urban Chalk', code: 'TSC-824', hex: '#9C0C2C', fabric: 'Cotton Combed 30s' },
+        { name: 'Classic Chalk', code: 'TSC-825', hex: '#0CAC1C', fabric: 'Cotton Combed 30s' },
+        { name: 'Subtle Chalk', code: 'TSC-826', hex: '#AC0C0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Bold Chalk', code: 'TSC-827', hex: '#AC1C0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Raw Chalk', code: 'TSC-828', hex: '#1CAC0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Dusk Chalk', code: 'TSC-829', hex: '#0C0CAC', fabric: 'Cotton Combed 30s' },
+        { name: 'Dawn Chalk', code: 'TSC-830', hex: '#AC0C1C', fabric: 'Cotton Combed 30s' },
+        { name: 'Nordic Chalk', code: 'TSC-831', hex: '#1C0CAC', fabric: 'Cotton Combed 30s' },
+        { name: 'Alpine Chalk', code: 'TSC-832', hex: '#0C2CAC', fabric: 'Cotton Combed 30s' },
+        { name: 'Coastal Chalk', code: 'TSC-833', hex: '#0CAC2C', fabric: 'Cotton Combed 30s' },
+        { name: 'Desert Chalk', code: 'TSC-834', hex: '#AC2C0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Royal Chalk', code: 'TSC-835', hex: '#2CAC0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Wild Chalk', code: 'TSC-836', hex: '#0C1CBC', fabric: 'Cotton Combed 30s' },
+        { name: 'Meadow Chalk', code: 'TSC-837', hex: '#AC0C2C', fabric: 'Cotton Combed 30s' },
+        { name: 'Studio Chalk', code: 'TSC-838', hex: '#0CBC1C', fabric: 'Cotton Combed 30s' },
+        { name: 'Deep Pearl', code: 'TSC-839', hex: '#BC0C0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Soft Pearl', code: 'TSC-840', hex: '#BC1C0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Muted Pearl', code: 'TSC-841', hex: '#1CBC0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Warm Pearl', code: 'TSC-842', hex: '#0C0CBC', fabric: 'Cotton Combed 30s' },
+        { name: 'Cool Pearl', code: 'TSC-843', hex: '#BC0C1C', fabric: 'Cotton Combed 30s' },
+        { name: 'Pale Pearl', code: 'TSC-844', hex: '#1C0CBC', fabric: 'Cotton Combed 30s' },
+        { name: 'Rich Pearl', code: 'TSC-845', hex: '#0C2CBC', fabric: 'Cotton Combed 30s' },
+        { name: 'Dark Pearl', code: 'TSC-846', hex: '#0CBC2C', fabric: 'Cotton Combed 30s' },
+        { name: 'Light Pearl', code: 'TSC-847', hex: '#BC2C0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Dusty Pearl', code: 'TSC-848', hex: '#2CBC0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Smoky Pearl', code: 'TSC-849', hex: '#0C1CCC', fabric: 'Cotton Combed 30s' },
+        { name: 'Velvet Pearl', code: 'TSC-850', hex: '#BC0C2C', fabric: 'Cotton Combed 30s' },
+        { name: 'Crisp Pearl', code: 'TSC-851', hex: '#0CCC1C', fabric: 'Cotton Combed 30s' },
+        { name: 'Frosted Pearl', code: 'TSC-852', hex: '#CC0C0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Vintage Pearl', code: 'TSC-853', hex: '#CC1C0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Urban Pearl', code: 'TSC-854', hex: '#1CCC0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Classic Pearl', code: 'TSC-855', hex: '#0C0CCC', fabric: 'Cotton Combed 30s' },
+        { name: 'Subtle Pearl', code: 'TSC-856', hex: '#CC0C1C', fabric: 'Cotton Combed 30s' },
+        { name: 'Bold Pearl', code: 'TSC-857', hex: '#1C0CCC', fabric: 'Cotton Combed 30s' },
+        { name: 'Raw Pearl', code: 'TSC-858', hex: '#0C2CCC', fabric: 'Cotton Combed 30s' },
+        { name: 'Dusk Pearl', code: 'TSC-859', hex: '#0CCC2C', fabric: 'Cotton Combed 30s' },
+        { name: 'Dawn Pearl', code: 'TSC-860', hex: '#CC2C0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Nordic Pearl', code: 'TSC-861', hex: '#2CCC0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Alpine Pearl', code: 'TSC-862', hex: '#0C1CDC', fabric: 'Cotton Combed 30s' },
+        { name: 'Coastal Pearl', code: 'TSC-863', hex: '#CC0C2C', fabric: 'Cotton Combed 30s' },
+        { name: 'Desert Pearl', code: 'TSC-864', hex: '#0CDC1C', fabric: 'Cotton Combed 30s' },
+        { name: 'Royal Pearl', code: 'TSC-865', hex: '#DC0C0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Wild Pearl', code: 'TSC-866', hex: '#DC1C0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Meadow Pearl', code: 'TSC-867', hex: '#1CDC0C', fabric: 'Cotton Combed 30s' },
+        { name: 'Studio Pearl', code: 'TSC-868', hex: '#0C0CDC', fabric: 'Cotton Combed 30s' },
+        { name: 'Deep Mocha', code: 'TSC-869', hex: '#DC0C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Soft Mocha', code: 'TSC-870', hex: '#1C0CDC', fabric: 'Cotton Combed 24s' },
+        { name: 'Muted Mocha', code: 'TSC-871', hex: '#0C2CDC', fabric: 'Cotton Combed 24s' },
+        { name: 'Warm Mocha', code: 'TSC-872', hex: '#0CDC2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Cool Mocha', code: 'TSC-873', hex: '#DC2C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Pale Mocha', code: 'TSC-874', hex: '#2CDC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Rich Mocha', code: 'TSC-875', hex: '#0C1CEC', fabric: 'Cotton Combed 24s' },
+        { name: 'Dark Mocha', code: 'TSC-876', hex: '#DC0C2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Light Mocha', code: 'TSC-877', hex: '#0CEC1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Dusty Mocha', code: 'TSC-878', hex: '#EC0C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Smoky Mocha', code: 'TSC-879', hex: '#EC1C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Velvet Mocha', code: 'TSC-880', hex: '#1CEC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Crisp Mocha', code: 'TSC-881', hex: '#0C0CEC', fabric: 'Cotton Combed 24s' },
+        { name: 'Frosted Mocha', code: 'TSC-882', hex: '#EC0C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Vintage Mocha', code: 'TSC-883', hex: '#1C0CEC', fabric: 'Cotton Combed 24s' },
+        { name: 'Urban Mocha', code: 'TSC-884', hex: '#0C2CEC', fabric: 'Cotton Combed 24s' },
+        { name: 'Classic Mocha', code: 'TSC-885', hex: '#0CEC2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Subtle Mocha', code: 'TSC-886', hex: '#EC2C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Bold Mocha', code: 'TSC-887', hex: '#2CEC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Raw Mocha', code: 'TSC-888', hex: '#0C1CFC', fabric: 'Cotton Combed 24s' },
+        { name: 'Dusk Mocha', code: 'TSC-889', hex: '#EC0C2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Dawn Mocha', code: 'TSC-890', hex: '#0CFC1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Nordic Mocha', code: 'TSC-891', hex: '#FC0C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Alpine Mocha', code: 'TSC-892', hex: '#FC1C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Coastal Mocha', code: 'TSC-893', hex: '#1CFC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Desert Mocha', code: 'TSC-894', hex: '#0C0CFC', fabric: 'Cotton Combed 24s' },
+        { name: 'Royal Mocha', code: 'TSC-895', hex: '#FC0C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Wild Mocha', code: 'TSC-896', hex: '#1C0CFC', fabric: 'Cotton Combed 24s' },
+        { name: 'Meadow Mocha', code: 'TSC-897', hex: '#0C2CFC', fabric: 'Cotton Combed 24s' },
+        { name: 'Studio Mocha', code: 'TSC-898', hex: '#0CFC2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Deep Caramel', code: 'TSC-899', hex: '#FC2C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Soft Caramel', code: 'TSC-900', hex: '#2CFC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Muted Caramel', code: 'TSC-901', hex: '#FC0C2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Warm Caramel', code: 'TSC-902', hex: '#FC0C3C', fabric: 'Cotton Combed 24s' },
+        { name: 'Cool Caramel', code: 'TSC-903', hex: '#FC3C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Pale Caramel', code: 'TSC-904', hex: '#3CFC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Rich Caramel', code: 'TSC-905', hex: '#0C3CFC', fabric: 'Cotton Combed 24s' },
+        { name: 'Dark Caramel', code: 'TSC-906', hex: '#FC0C4C', fabric: 'Cotton Combed 24s' },
+        { name: 'Light Caramel', code: 'TSC-907', hex: '#FC4C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Dusty Caramel', code: 'TSC-908', hex: '#4CFC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Smoky Caramel', code: 'TSC-909', hex: '#0C4CFC', fabric: 'Cotton Combed 24s' },
+        { name: 'Velvet Caramel', code: 'TSC-910', hex: '#FC0C5C', fabric: 'Cotton Combed 24s' },
+        { name: 'Crisp Caramel', code: 'TSC-911', hex: '#FC5C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Frosted Caramel', code: 'TSC-912', hex: '#5CFC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Vintage Caramel', code: 'TSC-913', hex: '#0C5CFC', fabric: 'Cotton Combed 24s' },
+        { name: 'Urban Caramel', code: 'TSC-914', hex: '#FC0C6C', fabric: 'Cotton Combed 24s' },
+        { name: 'Classic Caramel', code: 'TSC-915', hex: '#FC6C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Subtle Caramel', code: 'TSC-916', hex: '#6CFC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Bold Caramel', code: 'TSC-917', hex: '#0C6CFC', fabric: 'Cotton Combed 24s' },
+        { name: 'Raw Caramel', code: 'TSC-918', hex: '#FC0C7C', fabric: 'Cotton Combed 24s' },
+        { name: 'Dusk Caramel', code: 'TSC-919', hex: '#FC7C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Dawn Caramel', code: 'TSC-920', hex: '#7CFC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Nordic Caramel', code: 'TSC-921', hex: '#0C7CFC', fabric: 'Cotton Combed 24s' },
+        { name: 'Alpine Caramel', code: 'TSC-922', hex: '#FC0C8C', fabric: 'Cotton Combed 24s' },
+        { name: 'Coastal Caramel', code: 'TSC-923', hex: '#FC8C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Desert Caramel', code: 'TSC-924', hex: '#8CFC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Royal Caramel', code: 'TSC-925', hex: '#0C8CFC', fabric: 'Cotton Combed 24s' },
+        { name: 'Wild Caramel', code: 'TSC-926', hex: '#FC0C9C', fabric: 'Cotton Combed 24s' },
+        { name: 'Meadow Caramel', code: 'TSC-927', hex: '#FC9C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Studio Caramel', code: 'TSC-928', hex: '#9CFC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Deep Chestnut', code: 'TSC-929', hex: '#0C9CFC', fabric: 'Cotton Combed 24s' },
+        { name: 'Soft Chestnut', code: 'TSC-930', hex: '#FC0CAC', fabric: 'Cotton Combed 24s' },
+        { name: 'Muted Chestnut', code: 'TSC-931', hex: '#FCAC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Warm Chestnut', code: 'TSC-932', hex: '#ACFC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Cool Chestnut', code: 'TSC-933', hex: '#0CACFC', fabric: 'Cotton Combed 24s' },
+        { name: 'Pale Chestnut', code: 'TSC-934', hex: '#FC0CBC', fabric: 'Cotton Combed 24s' },
+        { name: 'Rich Chestnut', code: 'TSC-935', hex: '#FCBC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Dark Chestnut', code: 'TSC-936', hex: '#BCFC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Light Chestnut', code: 'TSC-937', hex: '#0CBCFC', fabric: 'Cotton Combed 24s' },
+        { name: 'Dusty Chestnut', code: 'TSC-938', hex: '#FC0CCC', fabric: 'Cotton Combed 24s' },
+        { name: 'Smoky Chestnut', code: 'TSC-939', hex: '#FCCC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Velvet Chestnut', code: 'TSC-940', hex: '#CCFC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Crisp Chestnut', code: 'TSC-941', hex: '#0CCCFC', fabric: 'Cotton Combed 24s' },
+        { name: 'Frosted Chestnut', code: 'TSC-942', hex: '#FC0CDC', fabric: 'Cotton Combed 24s' },
+        { name: 'Vintage Chestnut', code: 'TSC-943', hex: '#FCDC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Urban Chestnut', code: 'TSC-944', hex: '#DCFC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Classic Chestnut', code: 'TSC-945', hex: '#0CDCFC', fabric: 'Cotton Combed 24s' },
+        { name: 'Subtle Chestnut', code: 'TSC-946', hex: '#FC0CEC', fabric: 'Cotton Combed 24s' },
+        { name: 'Bold Chestnut', code: 'TSC-947', hex: '#FCEC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Raw Chestnut', code: 'TSC-948', hex: '#ECFC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Dusk Chestnut', code: 'TSC-949', hex: '#0CECFC', fabric: 'Cotton Combed 24s' },
+        { name: 'Dawn Chestnut', code: 'TSC-950', hex: '#FC0CFC', fabric: 'Cotton Combed 24s' },
+        { name: 'Nordic Chestnut', code: 'TSC-951', hex: '#FCFC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Alpine Chestnut', code: 'TSC-952', hex: '#0CFCFC', fabric: 'Cotton Combed 24s' },
+        { name: 'Coastal Chestnut', code: 'TSC-953', hex: '#3C3C3C', fabric: 'Cotton Combed 24s' },
+        { name: 'Desert Chestnut', code: 'TSC-954', hex: '#1C0C6C', fabric: 'Cotton Combed 24s' },
+        { name: 'Royal Chestnut', code: 'TSC-955', hex: '#6C0C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Wild Chestnut', code: 'TSC-956', hex: '#0C2C6C', fabric: 'Cotton Combed 24s' },
+        { name: 'Meadow Chestnut', code: 'TSC-957', hex: '#0C6C2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Studio Chestnut', code: 'TSC-958', hex: '#6C2C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Deep Walnut', code: 'TSC-959', hex: '#2C6C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Soft Walnut', code: 'TSC-960', hex: '#0C1C7C', fabric: 'Cotton Combed 24s' },
+        { name: 'Muted Walnut', code: 'TSC-961', hex: '#6C0C2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Warm Walnut', code: 'TSC-962', hex: '#4C0C4C', fabric: 'Cotton Combed 24s' },
+        { name: 'Cool Walnut', code: 'TSC-963', hex: '#0C7C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Pale Walnut', code: 'TSC-964', hex: '#7C0C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Rich Walnut', code: 'TSC-965', hex: '#7C1C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Dark Walnut', code: 'TSC-966', hex: '#1C7C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Light Walnut', code: 'TSC-967', hex: '#0C0C7C', fabric: 'Cotton Combed 24s' },
+        { name: 'Dusty Walnut', code: 'TSC-968', hex: '#7C0C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Smoky Walnut', code: 'TSC-969', hex: '#1C0C7C', fabric: 'Cotton Combed 24s' },
+        { name: 'Velvet Walnut', code: 'TSC-970', hex: '#0C2C7C', fabric: 'Cotton Combed 24s' },
+        { name: 'Crisp Walnut', code: 'TSC-971', hex: '#0C7C2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Frosted Walnut', code: 'TSC-972', hex: '#7C2C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Vintage Walnut', code: 'TSC-973', hex: '#2C7C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Urban Walnut', code: 'TSC-974', hex: '#0C1C8C', fabric: 'Cotton Combed 24s' },
+        { name: 'Classic Walnut', code: 'TSC-975', hex: '#7C0C2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Subtle Walnut', code: 'TSC-976', hex: '#0C8C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Bold Walnut', code: 'TSC-977', hex: '#8C0C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Raw Walnut', code: 'TSC-978', hex: '#8C1C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Dusk Walnut', code: 'TSC-979', hex: '#1C8C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Dawn Walnut', code: 'TSC-980', hex: '#0C0C8C', fabric: 'Cotton Combed 24s' },
+        { name: 'Nordic Walnut', code: 'TSC-981', hex: '#8C0C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Alpine Walnut', code: 'TSC-982', hex: '#1C0C8C', fabric: 'Cotton Combed 24s' },
+        { name: 'Coastal Walnut', code: 'TSC-983', hex: '#0C2C8C', fabric: 'Cotton Combed 24s' },
+        { name: 'Desert Walnut', code: 'TSC-984', hex: '#0C8C2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Royal Walnut', code: 'TSC-985', hex: '#8C2C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Wild Walnut', code: 'TSC-986', hex: '#2C8C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Meadow Walnut', code: 'TSC-987', hex: '#0C1C9C', fabric: 'Cotton Combed 24s' },
+        { name: 'Studio Walnut', code: 'TSC-988', hex: '#8C0C2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Deep Crimson', code: 'TSC-989', hex: '#0C9C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Soft Crimson', code: 'TSC-990', hex: '#9C0C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Muted Crimson', code: 'TSC-991', hex: '#9C1C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Warm Crimson', code: 'TSC-992', hex: '#1C9C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Cool Crimson', code: 'TSC-993', hex: '#0C0C9C', fabric: 'Cotton Combed 24s' },
+        { name: 'Pale Crimson', code: 'TSC-994', hex: '#9C0C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Rich Crimson', code: 'TSC-995', hex: '#1C0C9C', fabric: 'Cotton Combed 24s' },
+        { name: 'Dark Crimson', code: 'TSC-996', hex: '#0C2C9C', fabric: 'Cotton Combed 24s' },
+        { name: 'Light Crimson', code: 'TSC-997', hex: '#0C9C2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Dusty Crimson', code: 'TSC-998', hex: '#9C2C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Smoky Crimson', code: 'TSC-999', hex: '#2C9C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Velvet Crimson', code: 'TSC-1000', hex: '#0C1CAC', fabric: 'Cotton Combed 24s' },
+        { name: 'Crisp Crimson', code: 'TSC-1001', hex: '#9C0C2C', fabric: 'Cotton Combed 24s' },
+        { name: 'Frosted Crimson', code: 'TSC-1002', hex: '#0CAC1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Vintage Crimson', code: 'TSC-1003', hex: '#AC0C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Urban Crimson', code: 'TSC-1004', hex: '#AC1C0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Classic Crimson', code: 'TSC-1005', hex: '#1CAC0C', fabric: 'Cotton Combed 24s' },
+        { name: 'Subtle Crimson', code: 'TSC-1006', hex: '#0C0CAC', fabric: 'Cotton Combed 24s' },
+        { name: 'Bold Crimson', code: 'TSC-1007', hex: '#AC0C1C', fabric: 'Cotton Combed 24s' },
+        { name: 'Raw Crimson', code: 'TSC-1008', hex: '#1C0CAC', fabric: 'Cotton Combed 24s' }
+    ],
+    selected: { name: 'Jet Black', code: 'JB-01', hex: '#1A1A1A', fabric: 'Cotton Combed 24s' },
+    searchQuery: '',
+    get filteredColors() {
+        const q = this.searchQuery.trim().toLowerCase();
+        if (!q) return this.colors;
+        return this.colors.filter(item =>
+            item.name.toLowerCase().includes(q) ||
+            item.code.toLowerCase().includes(q) ||
+            item.fabric.toLowerCase().includes(q) ||
+            item.hex.toLowerCase().includes(q)
+        );
+    },
+    copyOrder() {
+        const text = `Halo TSC PRDCTN, saya tertarik dengan warna baju:\n- Warna: ${this.selected.name} (${this.selected.code})\n- HEX: ${this.selected.hex}\n- Bahan: ${this.selected.fabric}\n- Model: ${this.garmentType === 'tshirt' ? 'KAOS (T-SHIRT)' : 'HOODIE'}`;
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text);
+        } else {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+        }
+        this.copied = true;
+        setTimeout(() => this.copied = false, 2000);
+    }
+}">
+
+    <!-- Navbar Gelap dengan Logo TSC PRDCTN -->
+    <nav class="bg-neutral-900/95 backdrop-blur border-b border-neutral-800 sticky top-0 z-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <a href="#" @click.prevent="searchQuery = ''; selected = colors[0]" class="flex items-center gap-3 min-w-0">
+                <div class="hidden sm:block border-l border-neutral-800 pl-3 truncate">
+                    <span class="block text-xs uppercase tracking-widest text-red-500 font-bold">TSC Store Production
+                    </span>
+                    <span class="block text-xs text-neutral-400 truncate">Katalog Warna Produksi</span>
+                </div>
+            </a>
+
+            <span class="text-xs text-neutral-400 bg-neutral-950 border border-neutral-800 px-3 py-1.5 rounded-lg shrink-0">
+                <strong class="text-white" x-text="colors.length"></strong> Pilihan Warna
+            </span>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+
+        <!-- Pencarian Warna -->
+        <section class="bg-neutral-900 border border-neutral-800 rounded-2xl p-4">
+            <div class="flex flex-col sm:flex-row gap-3 items-center">
+                <input
+                    type="text"
+                    x-model="searchQuery"
+                    placeholder="Cari nama warna, kode (misal: JB-01, MR-110, TSC-333), HEX, atau bahan..."
+                    class="w-full flex-1 bg-neutral-950 border border-neutral-800 text-white placeholder-neutral-500 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-red-500 transition"
+                >
+                <button
+                    type="button"
+                    x-show="searchQuery.length > 0"
+                    @click="searchQuery = ''"
+                    class="w-full sm:w-auto bg-neutral-800 hover:bg-neutral-700 text-neutral-200 px-4 py-2.5 rounded-xl text-sm font-medium transition"
+                >
+                    Reset
+                </button>
+            </div>
+        </section>
+
+        <!-- Konten Utama: Preview Kaos & Hoodie di Kiri + Daftar Semua Warna di Kanan -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+            <!-- Kolom Kiri: Preview Mockup Kaos & Hoodie -->
+            <aside class="lg:col-span-5 lg:sticky lg:top-24">
+                <div class="bg-neutral-900 rounded-2xl border border-neutral-800 p-6 space-y-5">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-red-500">Preview Warna</span>
+                            <h2 class="text-base font-bold text-white" x-text="selected.name"></h2>
+                        </div>
+                        <span class="text-xs font-mono bg-neutral-950 border border-neutral-800 text-neutral-300 px-2.5 py-1 rounded-lg" x-text="selected.code"></span>
+                    </div>
+
+                    <!-- Switcher Model: Kaos / Hoodie -->
+                    <div class="grid grid-cols-2 gap-2 bg-neutral-950 p-1 rounded-xl border border-neutral-800">
+                        <button
+                            type="button"
+                            @click="garmentType = 'tshirt'"
+                            :class="garmentType === 'tshirt' ? 'bg-red-600 text-white shadow' : 'text-neutral-400 hover:text-white'"
+                            class="py-2 px-3 rounded-lg text-xs font-semibold transition"
+                        >
+                            Kaos (T-Shirt)
+                        </button>
+                        <button
+                            type="button"
+                            @click="garmentType = 'hoodie'"
+                            :class="garmentType === 'hoodie' ? 'bg-red-600 text-white shadow' : 'text-neutral-400 hover:text-white'"
+                            class="py-2 px-3 rounded-lg text-xs font-semibold transition"
+                        >
+                            Hoodie
+                        </button>
+                    </div>
+
+                    <!-- Canvas Mockup SVG -->
+                    <div class="relative bg-neutral-950 border border-neutral-800 rounded-2xl p-6 flex items-center justify-center min-h-[290px]">
+                        <!-- Preview Kaos -->
+                        <svg x-show="garmentType === 'tshirt'" viewBox="0 0 260 260" class="w-56 h-56 drop-shadow-xl transition-all duration-200">
+                            <path
+                                d="M85 38 L108 26 Q130 38 152 26 L175 38 L226 68 L204 108 L178 93 L178 228 L82 228 L82 93 L56 108 L34 68 Z"
+                                :fill="selected.hex"
+                                stroke="#525252"
+                                stroke-width="2"
+                                stroke-linejoin="round"
+                            />
+                            <path
+                                d="M108 26 Q130 44 152 26"
+                                fill="none"
+                                stroke="#262626"
+                                stroke-width="3"
+                                stroke-linecap="round"
+                            />
+                            <text x="130" y="118" text-anchor="middle" font-size="9" font-weight="700" letter-spacing="2" fill="#FFFFFF" opacity="0.45">TSC PRDCTN</text>
+                        </svg>
+
+                        <!-- Preview Hoodie -->
+                        <svg x-show="garmentType === 'hoodie'" viewBox="0 0 260 260" class="w-56 h-56 drop-shadow-xl transition-all duration-200">
+                            <path
+                                d="M92 48 Q130 14 168 48 L158 72 Q130 56 102 72 Z"
+                                :fill="selected.hex"
+                                stroke="#525252"
+                                stroke-width="2"
+                                stroke-linejoin="round"
+                            />
+                            <path
+                                d="M92 48 L102 72 Q130 56 158 72 L168 48 L228 76 L208 122 L180 108 L180 230 L80 230 L80 108 L52 122 L32 76 Z"
+                                :fill="selected.hex"
+                                stroke="#525252"
+                                stroke-width="2"
+                                stroke-linejoin="round"
+                            />
+                            <line x1="117" y1="68" x2="117" y2="105" stroke="#D4D4D4" stroke-width="2.5" stroke-linecap="round" opacity="0.75" />
+                            <line x1="143" y1="68" x2="143" y2="105" stroke="#D4D4D4" stroke-width="2.5" stroke-linecap="round" opacity="0.75" />
+                            <path
+                                d="M98 168 L162 168 L170 212 L90 212 Z"
+                                :fill="selected.hex"
+                                stroke="#404040"
+                                stroke-width="1.5"
+                                opacity="0.9"
+                            />
+                        </svg>
+                    </div>
+
+                    <!-- Detail Warna Terpilih -->
+                    <div class="bg-neutral-950 border border-neutral-800 rounded-xl p-4 space-y-2.5 text-xs">
+                        <div class="flex items-center justify-between">
+                            <span class="text-neutral-400">Kode HEX</span>
+                            <span class="font-mono font-semibold text-white" x-text="selected.hex"></span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-neutral-400">Rekomendasi Bahan</span>
+                            <span class="font-semibold text-neutral-200" x-text="selected.fabric"></span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-neutral-400">Model Dipilih</span>
+                            <span class="font-semibold text-red-400" x-text="garmentType === 'tshirt' ? 'KAOS (T-SHIRT)' : 'HOODIE'"></span>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Salin Info Order -->
+                    <button
+                        type="button"
+                        @click="copyOrder()"
+                        class="w-full bg-red-600 hover:bg-red-500 active:scale-[0.99] text-white font-semibold text-sm py-3 px-4 rounded-xl transition flex items-center justify-center gap-2"
+                    >
+                        <span x-show="!copied">Salin Detail Warna untuk Order</span>
+                        <span x-show="copied" x-cloak>Tersalin ke Clipboard!</span>
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Kolom Kanan: Daftar Semua Warna -->
+            <section class="lg:col-span-7 space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-sm font-semibold text-neutral-300">
+                        Menampilkan <span class="text-white font-bold" x-text="filteredColors.length"></span> dari <span class="text-white font-bold" x-text="colors.length"></span> warna
+                    </h2>
+                </div>
+
+                <div
+                    x-show="filteredColors.length === 0"
+                    x-cloak
+                    class="bg-neutral-900 border border-neutral-800 rounded-2xl p-10 text-center space-y-3"
+                >
+                    <p class="text-neutral-400 text-sm">Warna dengan kata kunci "<span class="text-white font-semibold" x-text="searchQuery"></span>" tidak ditemukan.</p>
+                    <button
+                        type="button"
+                        @click="searchQuery = ''"
+                        class="bg-neutral-800 hover:bg-neutral-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition"
+                    >
+                        Tampilkan Semua Warna
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+                    <template x-for="item in filteredColors" :key="item.code + '-' + item.name">
+                        <button
+                            type="button"
+                            @click="selected = item"
+                            :class="selected.code === item.code && selected.name === item.name
+                                ? 'border-red-500 ring-2 ring-red-500/40 bg-neutral-900'
+                                : 'border-neutral-800 hover:border-neutral-700 bg-neutral-900/80'"
+                            class="text-left border rounded-xl p-3 transition group flex flex-col justify-between gap-2.5"
+                        >
+                            <div
+                                class="w-full h-14 rounded-lg border border-white/10 shadow-inner"
+                                :style="`background-color: ${item.hex}`"
+                            ></div>
+                            <div class="space-y-0.5 min-w-0">
+                                <div class="flex items-center justify-between gap-1">
+                                    <span class="text-[11px] font-mono text-neutral-400" x-text="item.code"></span>
+                                    <span class="text-[10px] font-mono text-neutral-500 truncate" x-text="item.hex"></span>
+                                </div>
+                                <p class="text-xs font-semibold text-white truncate" x-text="item.name"></p>
+                                <p class="text-[11px] text-neutral-400 truncate" x-text="item.fabric"></p>
+                            </div>
+                        </button>
+                    </template>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+</body>
+</html>
